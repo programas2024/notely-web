@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada — Notely</title>
+  <meta name="description" content="La página que buscas no existe. Vuelve al inicio de Notely o visita Soporte.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6654E8">
+  <link rel="icon" type="image/png" href="/notely-web/img/icono_badge.png">
+  <link rel="apple-touch-icon" href="/notely-web/img/icono_badge.png">
+  <link rel="manifest" href="/notely-web/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/notely-web/assets/notely.css">
+</head>
+<body data-page="404">
+  <div class="top-bar">
+    <div class="top-left-group">
+      <button type="button" class="hamburger-btn tooltip-bottom" id="hamburgerBtn" onclick="openDrawer()" aria-expanded="false" aria-controls="sideDrawer" data-tooltip="Abrir menú"><span data-icon="menu"></span></button>
+      <div class="top-controls">
+        <div class="lang-buttons">
+          <span><span data-icon="globe"></span>Idioma / Language:</span>
+          <button type="button" class="lang-btn active tooltip-bottom" id="btn-es" onclick="setLanguage('es')" data-tooltip="Cambiar a Español">Español</button>
+          <button type="button" class="lang-btn tooltip-bottom" id="btn-en" onclick="setLanguage('en')" data-tooltip="Switch to English">English</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span><span data-icon="type"></span>A:</span>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(-0.1)" data-tooltip="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="resetFontSize()" data-tooltip="Tamaño normal">A</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(0.1)" data-tooltip="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Menú lateral">
+    <div class="drawer-top">
+      <div class="drawer-brand"><img src="/notely-web/img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'"><span>Notely</span></div>
+      <button type="button" class="drawer-close tooltip-bottom" onclick="closeDrawer()" aria-label="Cerrar menú" data-tooltip="Cerrar menú"><span data-icon="x"></span></button>
+    </div>
+    <button type="button" class="drawer-video-btn" onclick="closeDrawer(); openVideoModal(0);" data-tooltip="Ver videos cortos paso a paso"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+    <button type="button" class="drawer-help-btn" onclick="closeDrawer(); openPageInfoModal();" data-tooltip="Información de esta página"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+    <a href="/notely-web/index.html" onclick="closeDrawer()" data-tooltip="Volver al inicio"><span data-icon="home"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="/notely-web/como-funciona.html" onclick="closeDrawer()" data-tooltip="Ver la guía de los módulos"><span data-icon="guide"></span><span data-i18n="nav_how">Cómo funciona</span></a>
+    <a href="/notely-web/creador.html" onclick="closeDrawer()" data-tooltip="Conocer al creador"><span data-icon="user"></span><span data-i18n="nav_creator">Creador</span></a>
+    <a href="/notely-web/soporte.html" onclick="closeDrawer()" data-tooltip="Abrir Soporte"><span data-icon="help"></span><span data-i18n="nav_support">Soporte</span></a>
+    <a href="/notely-web/privacidad.html" onclick="closeDrawer()" data-tooltip="Leer la política de privacidad"><span data-icon="lock"></span><span data-i18n="nav_privacy">Privacidad</span></a>
+    <a href="/notely-web/eliminar-cuenta.html" onclick="closeDrawer()" data-tooltip="Gestionar tu cuenta"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+  </aside>
+
+  <header class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-pill"><span data-icon="alert-triangle"></span><span>Error 404</span></div>
+      <div class="hero-logo-frame" aria-label="Logo oficial de Notely">
+        <img src="/notely-web/img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hero-logo-fallback">N</span>
+      </div>
+      <h1 class="brand-display-title" data-i18n="not_found_title">Página no encontrada</h1>
+      <p class="hero-tagline" data-i18n="not_found_text">La dirección que abriste no existe o cambió de lugar. Vuelve al inicio o escríbenos si necesitas ayuda.</p>
+      <div class="hero-actions">
+        <a href="/notely-web/index.html" class="btn-primary" data-tooltip="Volver a la página de inicio"><span data-icon="home"></span><span data-i18n="not_found_home">Volver al inicio</span></a>
+        <a href="/notely-web/soporte.html" class="btn-hero-secondary" data-tooltip="Abrir la página de Soporte"><span data-icon="help"></span><span data-i18n="not_found_support">Ir a Soporte</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cta-section">
+      <h2 data-i18n="not_found_hint_title">¿Buscabas otra página?</h2>
+      <p data-i18n="not_found_hint">Desde el inicio puedes ver la guía, la política de privacidad y la página para eliminar tu cuenta.</p>
+      <div class="cta-actions">
+        <a href="/notely-web/como-funciona.html" class="btn-primary" data-tooltip="Ver módulos y capturas de la app"><span data-icon="grid"></span><span data-i18n="btn_how_page">Ver Módulos y Capturas</span></a>
+        <a href="/notely-web/eliminar-cuenta.html" class="btn-outline" data-tooltip="Gestionar o eliminar tu cuenta"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Notely</strong> · <a href="/notely-web/creador.html" data-tooltip="Conocer al creador">Jhonnatan Ceron Amariles</a></p>
+    <p class="footer-rights" data-i18n="footer_rights">Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="/notely-web/privacidad.html" data-tooltip="Leer la política de privacidad" data-i18n="footer_privacy">Privacidad</a>
+      <a href="/notely-web/eliminar-cuenta.html" data-tooltip="Gestionar tu cuenta" data-i18n="footer_delete">Eliminar cuenta</a>
+      <a href="/notely-web/soporte.html" data-tooltip="Abrir Soporte" data-i18n="footer_contact">Soporte</a>
+    </div>
+  </footer>
+
+  <script src="/notely-web/assets/notely.js"></script>
+</body>
+</html>

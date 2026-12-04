@@ -134,9 +134,9 @@ function applyTooltips() {
   setTip(document.querySelector('.cta-section a[href="privacidad.html"]'), 'Leer la política de privacidad', 'Read the privacy policy');
   setTip(document.querySelector('a[data-i18n="modal_page_contact"]'), 'Abrir la página de Soporte', 'Open the Support page');
 
-  document.querySelectorAll('a.btn-primary[href^="mailto:"]').forEach(el => {
+  document.querySelectorAll('a.btn-primary[href*="mail.google.com"]').forEach(el => {
     if (el.getAttribute('data-i18n') === 'modal_page_contact') return;
-    setTip(el, 'Escribir al soporte por correo', 'Email support');
+    setTip(el, 'Abrir Gmail con el mensaje ya redactado', 'Open Gmail with the message already written');
   });
   document.querySelectorAll('a.btn-outline[href="privacidad.html"]').forEach(el => {
     if (el.getAttribute('data-i18n') === 'cta_privacy') return;
@@ -271,7 +271,7 @@ const sharedTranslations = {
     hub1_t: 'Cómo funciona', hub1_d: 'Guía visual de los 17 módulos y capturas reales de la app.',
     hub2_t: 'Creador', hub2_d: 'Información del desarrollador y canales de soporte.',
     hub3_t: 'Privacidad', hub3_d: 'Política de protección de datos y normas de moderación.',
-    hub4_t: 'Eliminar Cuenta', hub4_d: 'Borrado directo desde la app o solicitud con tu ID cifrado.',
+    hub4_t: 'Eliminar Cuenta', hub4_d: 'Borrado directo desde la web (verificación + deslizador) o solicitud por correo.',
     hub5_t: 'Soporte', hub5_d: 'Reporta problemas de la app o de la página y recibe ayuda.',
     hub_go: 'Abrir →',
     cta_title: 'Tu espacio para escribir ya está listo',
@@ -299,7 +299,7 @@ const sharedTranslations = {
     m17_t: '17. Tienda Virtual', m17_c1: 'Catálogo de marcos y auras', m17_c2: 'Canje de insignias con oro',
     creator_title: 'Creador y Desarrollador',
     creator_role: '<strong>Desarrollador de Software</strong> • Creador y administrador oficial de <strong>Notely</strong>.',
-    creator_contact: '<strong>Contacto directo y soporte:</strong> <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>',
+    creator_contact: '<strong>Contacto directo y soporte:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>',
     creator_country: 'Colombia • Proyecto independiente de escritura creativa y notas.',
     creator_reply: 'Respondemos solicitudes de soporte, privacidad y eliminación de cuenta en un máximo de 7 días hábiles.',
     priv_title: 'Política de Privacidad y Moderación',
@@ -309,14 +309,14 @@ const sharedTranslations = {
     priv_li2: '<strong>Perfil y actividad:</strong> Nombre de usuario, avatar interno, ID cifrado, enlaces sociales opcionales, notas privadas, publicaciones públicas, likes, favoritos y progreso de misiones.',
     priv_li3: '<strong>Sin venta de datos:</strong> No vendemos ni compartimos tus datos personales con terceros con fines publicitarios.',
     priv_li4: '<strong>Moderación y reportes (UGC):</strong> Está prohibido publicar discurso de odio, acoso, contenido sexual explícito, violencia extrema o spam. Los reportes enviados desde la app se revisan en menos de 24 horas.',
-    priv_li5: '<strong>Responsable del tratamiento:</strong> Jhonnatan Ceron Amariles, desarrollador independiente de Notely, con contacto en <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    priv_li5: '<strong>Responsable del tratamiento:</strong> Jhonnatan Ceron Amariles, desarrollador independiente de Notely, con contacto en <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     priv_li6: '<strong>Proveedores tecnológicos:</strong> Usamos Supabase para autenticación y base de datos y Google Fonts para tipografía. Estos servicios procesan únicamente los datos necesarios para funcionar.',
     priv_li7: '<strong>Conservación:</strong> Mantenemos tus datos mientras tu cuenta esté activa. Si eliminas tu cuenta, borramos tu perfil, notas, publicaciones, reacciones y progreso asociado, salvo obligaciones legales o registros de seguridad anonimizados.',
     priv_li8: '<strong>Tus derechos:</strong> Puedes acceder, corregir o eliminar tu información desde la app, desde la página <a href="eliminar-cuenta.html">Cuenta</a> (borrado directo o solicitud por correo) o escribiendo al correo de soporte.',
     priv_li9: '<strong>Seguridad:</strong> La sesión se guarda cifrada en el dispositivo, las contraseñas se gestionan con Supabase Auth y las tablas aplican reglas de acceso por fila (RLS). Nunca pedimos tu contraseña por correo ni por teléfono.',
     priv_li10: '<strong>Menores de edad:</strong> Notely no está dirigida a menores de 13 años. Si detectamos una cuenta de un menor, podemos suspenderla y eliminar sus datos.',
     priv_li11: '<strong>Cambios:</strong> Si modificamos esta política, actualizaremos la fecha de la parte superior y avisaremos dentro de la app cuando el cambio sea importante.',
-    priv_li12: '<strong>Contacto de privacidad:</strong> Para cualquier duda escribe a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    priv_li12: '<strong>Contacto de privacidad:</strong> Para cualquier duda escribe a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     del_title: 'Eliminar mi cuenta',
     del_intro: 'Desde esta página puedes eliminar tu cuenta de <strong>Notely</strong> y todos tus datos. Elige la opción que prefieras: borrado directo ahora mismo o solicitud por correo.',
     direct_title: 'Borrado directo (inmediato)',
@@ -333,6 +333,7 @@ const sharedTranslations = {
     direct_err_confirm: 'Tu correo aún no está confirmado. Revisa tu bandeja de entrada o usa la solicitud por correo.',
     direct_err_exclusive: 'La cuenta exclusiva no se puede eliminar. Escríbenos a joacoxx2340@gmail.com.',
     direct_err_network: 'No pudimos conectar con el servidor. Revisa tu conexión o usa la solicitud por correo.',
+    direct_err_rate: 'Demasiados intentos seguidos. Espera un momento y vuelve a intentarlo.',
     direct_err_generic: 'No se pudo eliminar la cuenta. Inténtalo de nuevo o usa la solicitud por correo.',
     del_modal_title: 'Confirma que es tu cuenta',
     del_modal_found_title: 'Cuenta encontrada',
@@ -356,7 +357,7 @@ const sharedTranslations = {
     del_opt2_t: 'Solicitud por correo (hasta 7 días hábiles)',
     del_opt2_d: 'Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá <strong>Gmail</strong> con la solicitud ya redactada y tus datos escritos, lista para enviar.',
     del_app_note: 'También puedes eliminar tu cuenta desde la app: abre <strong>Notely</strong>, toca tu <strong>foto de perfil</strong>, entra en las opciones de cuenta y pulsa <strong>Eliminar cuenta</strong>.',
-    del_mail: 'También puedes escribir directamente a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a> desde el correo asociado a tu cuenta.',
+    del_mail: 'También puedes escribir directamente a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Eliminaci%C3%B3n%20de%20cuenta%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a> desde el correo asociado a tu cuenta.',
     lbl_user: 'Nombre de usuario (exactamente como aparece en la app) *',
     lbl_id: 'ID cifrado de tu perfil *',
     hint_id: 'Es el código identificador único que aparece en tu perfil al iniciar sesión en Notely.',
@@ -373,7 +374,7 @@ const sharedTranslations = {
     support_title: 'Soporte y reportes',
     support_intro: '¿Tienes un problema con la app o con esta página? Cuéntanos qué ocurre y te ayudaremos lo antes posible.',
     support_contact_t: 'Contacto directo',
-    support_contact_d: 'También puedes escribirnos a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. Respondemos en un máximo de 7 días hábiles.',
+    support_contact_d: 'También puedes escribirnos a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>. Respondemos en un máximo de 7 días hábiles.',
     support_form_title: 'Reportar un problema',
     support_form_sub: 'Completa los campos y se abrirá <strong>Gmail</strong> con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.',
     support_name: 'Tu nombre o usuario en la app',
@@ -407,7 +408,7 @@ const sharedTranslations = {
     support_help_title: 'Cómo pedir ayuda',
     support_help_intro: 'Esta página sirve para reportar problemas con la app o con el sitio web:',
     support_help_li1: '<strong>Formulario:</strong> elige el tipo de problema, descríbelo y envía el reporte por correo.',
-    support_help_li2: '<strong>Correo directo:</strong> también puedes escribir a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    support_help_li2: '<strong>Correo directo:</strong> también puedes escribir a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     support_help_li3: '<strong>Respuesta:</strong> revisamos todos los reportes en un máximo de 7 días hábiles.',
     support_help_go: 'Ir al formulario',
     support_help_contact: 'Escribir a soporte',
@@ -423,7 +424,7 @@ const sharedTranslations = {
     help_del_o2_t: '2. Desde la app',
     help_del_o2_d: 'Abre Notely y toca tu foto de perfil. Entra en las opciones de cuenta, pulsa Eliminar cuenta, escribe tu contraseña y confirma. La cuenta y tus datos se eliminan al instante.',
     help_del_o3_t: '3. Solicitud por correo',
-    help_del_o3_d: 'Completa el formulario con tu nombre de usuario, ID cifrado y motivo. Se abrirá tu correo con la solicitud lista para enviar al soporte. Te responderemos en un máximo de 7 días hábiles.',
+    help_del_o3_d: 'Completa el formulario con tu nombre de usuario, ID cifrado y motivo. Se abrirá Gmail con la solicitud lista para enviar al soporte. Te responderemos en un máximo de 7 días hábiles.',
     help_del_note: 'Se eliminan de forma permanente: cuenta, notas, historias, comentarios, likes, perfil, progreso, insignias y oro virtual. Esta acción no se puede deshacer.',
     help_del_time: 'Si no recibes respuesta, revisa la carpeta de spam o vuelve a escribirnos con el mismo correo.',
     help_del_go: 'Ir al borrado directo',
@@ -435,7 +436,13 @@ const sharedTranslations = {
     modal_page_li3: '<strong>Zoom inteligente:</strong> Lupa en el punto que indiques en PC y zoom táctil natural en móvil.',
     modal_page_contact: 'Contactar Soporte', modal_page_support: 'Ir a Soporte', modal_page_ok: 'Entendido', float_help: 'Ayuda / Help',
     footer_rights: 'Todos los derechos reservados.',
-    footer_privacy: 'Privacidad', footer_delete: 'Eliminar cuenta', footer_contact: 'Soporte'
+    footer_privacy: 'Privacidad', footer_delete: 'Eliminar cuenta', footer_contact: 'Soporte',
+    not_found_title: 'Página no encontrada',
+    not_found_text: 'La dirección que abriste no existe o cambió de lugar. Vuelve al inicio o escríbenos si necesitas ayuda.',
+    not_found_home: 'Volver al inicio',
+    not_found_support: 'Ir a Soporte',
+    not_found_hint_title: '¿Buscabas otra página?',
+    not_found_hint: 'Desde el inicio puedes ver la guía, la política de privacidad y la página para eliminar tu cuenta.'
   },
   en: {
     hero_pill: 'Private Notes • Stories • Daily Missions • 100% Free',
@@ -464,7 +471,7 @@ const sharedTranslations = {
     hub1_t: 'How it works', hub1_d: 'Visual guide of all 17 modules and real app screenshots.',
     hub2_t: 'Creator', hub2_d: 'Developer details and support channels.',
     hub3_t: 'Privacy', hub3_d: 'Data protection policy and moderation guidelines.',
-    hub4_t: 'Delete Account', hub4_d: 'Direct in-app deletion or web request with your encrypted ID.',
+    hub4_t: 'Delete Account', hub4_d: 'Direct web deletion (verification + slider) or an email request.',
     hub5_t: 'Support', hub5_d: 'Report problems with the app or the website and get help.',
     hub_go: 'Open →',
     cta_title: 'Your writing space is ready',
@@ -492,7 +499,7 @@ const sharedTranslations = {
     m17_t: '17. Virtual Shop', m17_c1: 'Frames & auras catalog', m17_c2: 'Redeem badges with gold',
     creator_title: 'Creator & Developer',
     creator_role: '<strong>Software Developer</strong> • Official creator and administrator of <strong>Notely</strong>.',
-    creator_contact: '<strong>Direct contact & support:</strong> <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>',
+    creator_contact: '<strong>Direct contact & support:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>',
     creator_country: 'Colombia • Independent creative writing and notes project.',
     creator_reply: 'We answer support, privacy, and account deletion requests within 7 business days.',
     priv_title: 'Privacy Policy & Moderation',
@@ -502,14 +509,14 @@ const sharedTranslations = {
     priv_li2: '<strong>Profile & activity:</strong> Username, in-app avatar, encrypted ID, optional social links, private notes, public posts, likes, favorites, and mission progress.',
     priv_li3: '<strong>No data selling:</strong> We do not sell or share your personal data with third parties for advertising purposes.',
     priv_li4: '<strong>Moderation & reporting (UGC):</strong> Hate speech, harassment, sexually explicit content, extreme violence, and spam are strictly prohibited. Reports submitted in-app are reviewed within 24 hours.',
-    priv_li5: '<strong>Data controller:</strong> Jhonnatan Ceron Amariles, independent developer of Notely, contactable at <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    priv_li5: '<strong>Data controller:</strong> Jhonnatan Ceron Amariles, independent developer of Notely, contactable at <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     priv_li6: '<strong>Technology providers:</strong> We use Supabase for authentication and database, and Google Fonts for typography. These services process only the data needed to work.',
     priv_li7: '<strong>Retention:</strong> We keep your data while your account is active. If you delete your account, we remove your profile, notes, posts, reactions, and associated progress, except for legal obligations or anonymized security logs.',
     priv_li8: '<strong>Your rights:</strong> You can access, correct, or delete your information from the app, from the <a href="eliminar-cuenta.html">Account</a> page (direct deletion or email request), or by writing to the support email.',
     priv_li9: '<strong>Security:</strong> Your session is stored encrypted on the device, passwords are managed by Supabase Auth, and database tables enforce row-level security (RLS). We never ask for your password by email or phone.',
     priv_li10: '<strong>Minors:</strong> Notely is not directed to children under 13. If we detect a minor’s account, we may suspend it and delete its data.',
     priv_li11: '<strong>Changes:</strong> If we modify this policy, we will update the date above and notify you in the app when the change is important.',
-    priv_li12: '<strong>Privacy contact:</strong> For any questions, write to <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    priv_li12: '<strong>Privacy contact:</strong> For any questions, write to <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     del_title: 'Delete my account',
     del_intro: 'From this page you can delete your <strong>Notely</strong> account and all your data. Choose the option you prefer: direct deletion right now or an email request.',
     direct_title: 'Direct deletion (immediate)',
@@ -526,6 +533,7 @@ const sharedTranslations = {
     direct_err_confirm: 'Your email is not confirmed yet. Check your inbox or use the email request option.',
     direct_err_exclusive: 'The exclusive account cannot be deleted. Write to joacoxx2340@gmail.com.',
     direct_err_network: 'We could not connect to the server. Check your connection or use the email request option.',
+    direct_err_rate: 'Too many attempts in a row. Wait a moment and try again.',
     direct_err_generic: 'The account could not be deleted. Try again or use the email request option.',
     del_modal_title: 'Confirm this is your account',
     del_modal_found_title: 'Account found',
@@ -549,7 +557,7 @@ const sharedTranslations = {
     del_opt2_t: 'Email request (up to 7 business days)',
     del_opt2_d: 'Fill in the form with your <strong>username</strong>, <strong>encrypted ID</strong>, and reason. <strong>Gmail</strong> will open with the request already written and your details filled in, ready to send.',
     del_app_note: 'You can also delete your account from the app: open <strong>Notely</strong>, tap your <strong>profile photo</strong>, go to the account options, and tap <strong>Delete Account</strong>.',
-    del_mail: 'You can also write directly to <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a> from the email associated with your account.',
+    del_mail: 'You can also write directly to <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Eliminaci%C3%B3n%20de%20cuenta%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a> from the email associated with your account.',
     lbl_user: 'Username (exactly as shown in the app) *',
     lbl_id: "Your profile's encrypted ID *",
     hint_id: 'This is the unique identifier code displayed on your profile when logged into Notely.',
@@ -566,7 +574,7 @@ const sharedTranslations = {
     support_title: 'Support & reports',
     support_intro: 'Do you have a problem with the app or with this website? Tell us what is happening and we will help as soon as possible.',
     support_contact_t: 'Direct contact',
-    support_contact_d: 'You can also email us at <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. We reply within 7 business days.',
+    support_contact_d: 'You can also email us at <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>. We reply within 7 business days.',
     support_form_title: 'Report a problem',
     support_form_sub: 'Fill in the fields and <strong>Gmail</strong> will open with the report ready to send. The more details you give us, the faster we can help.',
     support_name: 'Your name or in-app username',
@@ -600,7 +608,7 @@ const sharedTranslations = {
     support_help_title: 'How to get help',
     support_help_intro: 'This page is for reporting problems with the app or the website:',
     support_help_li1: '<strong>Form:</strong> choose the problem type, describe it, and send the report by email.',
-    support_help_li2: '<strong>Direct email:</strong> you can also write to <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.',
+    support_help_li2: '<strong>Direct email:</strong> you can also write to <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
     support_help_li3: '<strong>Response:</strong> we review every report within 7 business days.',
     support_help_go: 'Go to the form',
     support_help_contact: 'Email support',
@@ -616,7 +624,7 @@ const sharedTranslations = {
     help_del_o2_t: '2. From the app',
     help_del_o2_d: 'Open Notely and tap your profile photo. Go to the account options, tap Delete account, enter your password, and confirm. Your account and data are deleted immediately.',
     help_del_o3_t: '3. Email request',
-    help_del_o3_d: 'Fill in the form with your username, encrypted ID, and reason. Your email client will open with the request ready to send to support. We reply within 7 business days.',
+    help_del_o3_d: 'Fill in the form with your username, encrypted ID, and reason. Gmail will open with the request ready to send to support. We reply within 7 business days.',
     help_del_note: 'This permanently deletes your account, notes, stories, comments, likes, profile, progress, badges, and virtual gold. This action cannot be undone.',
     help_del_time: 'If you do not receive a reply, check your spam folder or write to us again from the same email address.',
     help_del_go: 'Go to direct deletion',
@@ -628,7 +636,13 @@ const sharedTranslations = {
     modal_page_li3: '<strong>Smart zoom:</strong> Point-based loupe on desktop and natural pinch/scroll zoom on mobile.',
     modal_page_contact: 'Contact Support', modal_page_support: 'Go to Support', modal_page_ok: 'Got it', float_help: 'Help / Ayuda',
     footer_rights: 'All rights reserved.',
-    footer_privacy: 'Privacy', footer_delete: 'Delete account', footer_contact: 'Support'
+    footer_privacy: 'Privacy', footer_delete: 'Delete account', footer_contact: 'Support',
+    not_found_title: 'Page not found',
+    not_found_text: 'The address you opened does not exist or has moved. Go back home or contact us if you need help.',
+    not_found_home: 'Back to home',
+    not_found_support: 'Go to Support',
+    not_found_hint_title: 'Looking for another page?',
+    not_found_hint: 'From the home page you can open the guide, the privacy policy, and the account deletion page.'
   }
 };
 
@@ -1146,6 +1160,8 @@ async function verifyDeleteAccount(email, password) {
     });
     const authData = await authRes.json().catch(() => null);
 
+    if (authRes.status === 429) throw new Error('rate');
+
     if (!authRes.ok || !authData || !authData.access_token) {
       const code = authData ? (authData.error_code || authData.error || '') : '';
       if (code === 'email_not_confirmed' || code === 'email_not_verified') {
@@ -1176,7 +1192,8 @@ async function verifyDeleteAccount(email, password) {
     const isNetwork = error instanceof TypeError;
     const known = {
       credentials: t.direct_err_credentials,
-      confirm: t.direct_err_confirm
+      confirm: t.direct_err_confirm,
+      rate: t.direct_err_rate
     };
     if (verify) verify.hidden = true;
     if (title) title.textContent = t.del_modal_notfound_title;
