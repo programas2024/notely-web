@@ -20,6 +20,7 @@ const ICONS = {
   refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
   'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
   'zoom-in': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>',
   'zoom-out': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/>',
   menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
@@ -142,7 +143,7 @@ function applyTooltips() {
     setTip(el, 'Leer la política de privacidad', 'Read the privacy policy');
   });
 
-  setTip(document.getElementById('directDeleteBtn'), 'Eliminar mi cuenta y todos mis datos ahora', 'Delete my account and all my data now');
+  setTip(document.getElementById('directDeleteBtn'), 'Verificar mi cuenta y continuar', 'Verify my account and continue');
   setTip(document.querySelector('#deleteForm .btn-danger'), 'Abrir el correo con tu solicitud de eliminación', 'Open an email with your deletion request');
   setTip(document.querySelector('#supportForm .btn-primary'), 'Abrir el correo con tu reporte', 'Open an email with your report');
 
@@ -319,11 +320,10 @@ const sharedTranslations = {
     del_title: 'Eliminar mi cuenta',
     del_intro: 'Desde esta página puedes eliminar tu cuenta de <strong>Notely</strong> y todos tus datos. Elige la opción que prefieras: borrado directo ahora mismo o solicitud por correo.',
     direct_title: 'Borrado directo (inmediato)',
-    direct_sub: 'Escribe el correo y la contraseña de tu cuenta. Verificaremos tu identidad y borraremos la cuenta y todos sus datos al instante.',
+    direct_sub: 'Escribe el correo y la contraseña de tu cuenta. Verificaremos tu identidad y te pediremos deslizar para confirmar. Nada se borra hasta que completes la confirmación.',
     direct_email_lbl: 'Correo de tu cuenta *',
     direct_pass_lbl: 'Contraseña *',
     direct_reason_lbl: 'Motivo (opcional)',
-    direct_confirm_lbl: 'Entiendo que se borrarán permanentemente mi cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.',
     direct_note: 'Solo funciona con cuentas de correo y contraseña. La cuenta exclusiva no se puede eliminar desde aquí.',
     direct_privacy_note: 'Tu contraseña se envía cifrada directamente a Supabase para verificar tu identidad. Esta página no la guarda.',
     direct_btn: 'Eliminar mi cuenta ahora',
@@ -334,7 +334,22 @@ const sharedTranslations = {
     direct_err_exclusive: 'La cuenta exclusiva no se puede eliminar. Escríbenos a joacoxx2340@gmail.com.',
     direct_err_network: 'No pudimos conectar con el servidor. Revisa tu conexión o usa la solicitud por correo.',
     direct_err_generic: 'No se pudo eliminar la cuenta. Inténtalo de nuevo o usa la solicitud por correo.',
-    direct_confirm_required: 'Marca la casilla para confirmar que entiendes que el borrado es permanente.',
+    del_modal_title: 'Confirma que es tu cuenta',
+    del_modal_found_title: 'Cuenta encontrada',
+    del_modal_notfound_title: 'No pudimos verificar la cuenta',
+    del_modal_account: 'Cuenta verificada:',
+    del_modal_verifying: 'Verificando tu cuenta…',
+    del_modal_warn: 'Se borrarán permanentemente tu cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.',
+    del_modal_lock_note: 'Por seguridad, la página queda bloqueada mientras confirmas. Nada se borra hasta que completes el deslizador.',
+    del_slide_lbl: 'Desliza el control hasta el final para confirmar',
+    del_slide_aria: 'Desliza para confirmar la eliminación de la cuenta',
+    del_slide_confirmed: 'Confirmado. Pulsa Eliminar definitivamente.',
+    del_slide_not: 'No se confirmó. Desliza el control hasta el final.',
+    del_modal_cancel: 'Cancelar',
+    del_modal_final: 'Eliminar definitivamente',
+    del_modal_deleting: 'Eliminando tu cuenta y todos tus datos…',
+    del_modal_success_title: 'Cuenta eliminada',
+    del_modal_close: 'Cerrar',
     del_or: '¿Prefieres solicitarlo por correo?',
     del_opt2_t: 'Solicitud por correo (hasta 7 días hábiles)',
     del_opt2_d: 'Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá <strong>Gmail</strong> con la solicitud ya redactada y tus datos escritos, lista para enviar.',
@@ -402,7 +417,7 @@ const sharedTranslations = {
     help_del_title: 'Cómo eliminar tu cuenta',
     help_del_intro: 'Puedes eliminar tu cuenta y todos tus datos de Notely de tres formas. Elige la que te resulte más fácil:',
     help_del_o1_t: '1. Borrado directo desde esta página (inmediato)',
-    help_del_o1_d: 'Escribe tu correo y contraseña, marca la casilla de confirmación y pulsa Eliminar mi cuenta ahora. Verificamos tu identidad y borramos la cuenta y todos sus datos al instante.',
+    help_del_o1_d: 'Escribe tu correo y contraseña y pulsa Eliminar mi cuenta ahora. Verificamos tu identidad, te mostramos la cuenta encontrada y te pedimos deslizar un control para confirmar. Nada se borra hasta que completes esa confirmación.',
     help_del_o2_t: '2. Desde la app',
     help_del_o2_d: 'Abre Notely y toca tu foto de perfil. Entra en las opciones de cuenta, pulsa Eliminar cuenta, escribe tu contraseña y confirma. La cuenta y tus datos se eliminan al instante.',
     help_del_o3_t: '3. Solicitud por correo',
@@ -496,11 +511,10 @@ const sharedTranslations = {
     del_title: 'Delete my account',
     del_intro: 'From this page you can delete your <strong>Notely</strong> account and all your data. Choose the option you prefer: direct deletion right now or an email request.',
     direct_title: 'Direct deletion (immediate)',
-    direct_sub: 'Enter your account email and password. We will verify your identity and delete the account and all its data instantly.',
+    direct_sub: 'Enter your account email and password. We will verify your identity and ask you to slide to confirm. Nothing is deleted until you complete the confirmation.',
     direct_email_lbl: 'Your account email *',
     direct_pass_lbl: 'Password *',
     direct_reason_lbl: 'Reason (optional)',
-    direct_confirm_lbl: 'I understand that my account, notes, stories, comments, progress, badges, and virtual gold will be permanently deleted. This action cannot be undone.',
     direct_note: 'Only works for email and password accounts. The exclusive account cannot be deleted here.',
     direct_privacy_note: 'Your password is sent encrypted directly to Supabase to verify your identity. This page does not store it.',
     direct_btn: 'Delete my account now',
@@ -511,7 +525,22 @@ const sharedTranslations = {
     direct_err_exclusive: 'The exclusive account cannot be deleted. Write to joacoxx2340@gmail.com.',
     direct_err_network: 'We could not connect to the server. Check your connection or use the email request option.',
     direct_err_generic: 'The account could not be deleted. Try again or use the email request option.',
-    direct_confirm_required: 'Check the box to confirm that you understand the deletion is permanent.',
+    del_modal_title: 'Confirm this is your account',
+    del_modal_found_title: 'Account found',
+    del_modal_notfound_title: 'We could not verify the account',
+    del_modal_account: 'Verified account:',
+    del_modal_verifying: 'Verifying your account…',
+    del_modal_warn: 'Your account, notes, stories, comments, progress, badges, and virtual gold will be permanently deleted. This action cannot be undone.',
+    del_modal_lock_note: 'For your safety, the page is locked while you confirm. Nothing is deleted until you complete the slider.',
+    del_slide_lbl: 'Slide the control all the way to confirm',
+    del_slide_aria: 'Slide to confirm account deletion',
+    del_slide_confirmed: 'Confirmed. Press Delete permanently.',
+    del_slide_not: 'Not confirmed. Slide the control all the way to the end.',
+    del_modal_cancel: 'Cancel',
+    del_modal_final: 'Delete permanently',
+    del_modal_deleting: 'Deleting your account and all your data…',
+    del_modal_success_title: 'Account deleted',
+    del_modal_close: 'Close',
     del_or: 'Prefer to request it by email?',
     del_opt2_t: 'Email request (up to 7 business days)',
     del_opt2_d: 'Fill in the form with your <strong>username</strong>, <strong>encrypted ID</strong>, and reason. <strong>Gmail</strong> will open with the request already written and your details filled in, ready to send.',
@@ -579,7 +608,7 @@ const sharedTranslations = {
     help_del_title: 'How to delete your account',
     help_del_intro: 'You can delete your Notely account and all your data in three ways. Choose the one that is easiest for you:',
     help_del_o1_t: '1. Direct deletion from this page (immediate)',
-    help_del_o1_d: 'Enter your email and password, check the confirmation box, and tap Delete my account now. We verify your identity and delete the account and all its data instantly.',
+    help_del_o1_d: 'Enter your email and password and tap Delete my account now. We verify your identity, show you the account we found, and ask you to slide a control to confirm. Nothing is deleted until you complete that confirmation.',
     help_del_o2_t: '2. From the app',
     help_del_o2_d: 'Open Notely and tap your profile photo. Go to the account options, tap Delete account, enter your password, and confirm. Your account and data are deleted immediately.',
     help_del_o3_t: '3. Email request',
@@ -879,51 +908,206 @@ document.addEventListener('keydown', (e) => {
     closeVideoModal();
     closePageInfoModal();
     closeDrawer();
+    cancelDeleteConfirmation();
   }
 });
 
 /* --------------------------------------------------------------------------
    Eliminación de cuenta vía web
    -------------------------------------------------------------------------- */
-function setDirectStatus(state, message) {
-  const box = document.getElementById('directDeleteStatus');
+/* --------------------------------------------------------------------------
+   Borrado directo: verificar identidad, bloquear la página y confirmar con
+   un deslizador. Nada se borra hasta completar el gesto.
+   -------------------------------------------------------------------------- */
+const DELETE_SLIDE_RATIO = 0.92;
+let deleteScrollY = 0;
+let deleteAccessToken = '';
+let deleteVerifiedEmail = '';
+let deleteInProgress = false;
+let deleteSlideOffset = 0;
+let deleteSlideConfirmed = false;
+let deleteSlidePointer = null;
+let deleteAuthAbort = null;
+
+function deleteTexts() {
+  return sharedTranslations[currentLang] || sharedTranslations.es;
+}
+
+/* Bloquea el scroll de la página sin saltar al inicio. */
+function lockPageScroll() {
+  if (document.body.classList.contains('scroll-locked')) return;
+  deleteScrollY = window.scrollY || window.pageYOffset || 0;
+  document.body.style.top = `-${deleteScrollY}px`;
+  document.body.classList.add('scroll-locked');
+}
+
+function unlockPageScroll() {
+  if (!document.body.classList.contains('scroll-locked')) return;
+  document.body.classList.remove('scroll-locked');
+  document.body.style.top = '';
+  window.scrollTo(0, deleteScrollY);
+}
+
+function setDeleteModalStatus(state, message) {
+  const box = document.getElementById('deleteConfirmStatus');
   if (!box) return;
-  box.className = 'form-status' + (state ? ' is-' + state : '');
+  box.className = 'form-status delete-confirm-status' + (state ? ' is-' + state : '');
   box.textContent = message || '';
   box.style.display = message ? 'block' : 'none';
 }
 
-/* Borrado real: verifica la identidad con Supabase Auth y ejecuta la misma
-   función delete_my_account que usa la app. Nunca se guarda la contraseña. */
-async function handleDirectDelete(event) {
-  event.preventDefault();
-  const t = sharedTranslations[currentLang] || sharedTranslations.es;
-  const email = (document.getElementById('directEmail')?.value || '').trim();
-  const password = document.getElementById('directPassword')?.value || '';
-  const reasonInput = (document.getElementById('directReason')?.value || '').trim();
-  const reason = reasonInput || 'web_user_request';
-  const confirmBox = document.getElementById('directConfirm');
-  const button = document.getElementById('directDeleteBtn');
-  const form = document.getElementById('directDeleteForm');
+function setDeleteSlideStatus(state, message) {
+  const box = document.getElementById('deleteSlideStatus');
+  if (!box) return;
+  box.className = 'delete-slide-status' + (state ? ' is-' + state : '');
+  box.textContent = message || '';
+}
 
-  if (!email || !password) return;
+function deleteMaxTravel() {
+  const track = document.getElementById('deleteSlideTrack');
+  const handle = document.getElementById('deleteSlideHandle');
+  if (!track || !handle) return 0;
+  return Math.max(0, track.clientWidth - handle.offsetWidth - 8);
+}
 
-  if (confirmBox && !confirmBox.checked) {
-    setDirectStatus('error', t.direct_confirm_required);
-    return;
+function setDeleteSlideOffset(offset) {
+  const track = document.getElementById('deleteSlideTrack');
+  const handle = document.getElementById('deleteSlideHandle');
+  if (!track || !handle) return;
+  const max = deleteMaxTravel();
+  deleteSlideOffset = Math.max(0, Math.min(max, offset));
+  handle.style.transform = `translateX(${deleteSlideOffset}px)`;
+  track.style.setProperty('--slide-progress', `${max ? (deleteSlideOffset / max) * 100 : 0}%`);
+  handle.setAttribute('aria-valuenow', String(Math.round(max ? (deleteSlideOffset / max) * 100 : 0)));
+}
+
+function setDeleteHandleIcon(name) {
+  const slot = document.querySelector('#deleteSlideHandle [data-icon]');
+  if (!slot || !ICONS[name]) return;
+  slot.setAttribute('data-icon', name);
+  slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+}
+
+function resetDeleteSlide() {
+  const track = document.getElementById('deleteSlideTrack');
+  const handle = document.getElementById('deleteSlideHandle');
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  deleteSlideConfirmed = false;
+  deleteSlideOffset = 0;
+  track?.classList.remove('is-confirmed', 'is-dragging');
+  setDeleteSlideOffset(0);
+  handle?.setAttribute('aria-disabled', 'false');
+  setDeleteHandleIcon('arrow-right');
+  if (finalBtn) finalBtn.disabled = true;
+  setDeleteSlideStatus('', '');
+}
+
+function completeDeleteSlide() {
+  const t = deleteTexts();
+  const track = document.getElementById('deleteSlideTrack');
+  const handle = document.getElementById('deleteSlideHandle');
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  setDeleteSlideOffset(deleteMaxTravel());
+  deleteSlideConfirmed = true;
+  track?.classList.add('is-confirmed');
+  handle?.setAttribute('aria-valuenow', '100');
+  setDeleteHandleIcon('check');
+  if (finalBtn) finalBtn.disabled = false;
+  setDeleteSlideStatus('success', t.del_slide_confirmed);
+}
+
+function setDeleteCancelLabel(closeMode) {
+  const label = document.getElementById('deleteCancelLabel');
+  if (!label) return;
+  const t = deleteTexts();
+  if (closeMode) {
+    label.removeAttribute('data-i18n');
+    label.textContent = t.del_modal_close;
+  } else {
+    label.setAttribute('data-i18n', 'del_modal_cancel');
+    label.textContent = t.del_modal_cancel;
   }
+}
 
-  setDirectStatus('loading', t.direct_loading);
-  if (button) {
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
+function openDeleteConfirmModal(email) {
+  const overlay = document.getElementById('deleteConfirmOverlay');
+  if (!overlay) return;
+  const t = deleteTexts();
+  deleteVerifiedEmail = email;
+  deleteAccessToken = '';
+  deleteInProgress = false;
+  deleteAuthAbort = null;
+
+  const title = document.getElementById('deleteConfirmTitle');
+  const account = document.getElementById('deleteConfirmAccount');
+  const accountText = document.getElementById('deleteConfirmAccountText');
+  const verify = document.getElementById('deleteVerifyState');
+  const slide = document.getElementById('deleteSlideWrap');
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  const cancelBtn = document.getElementById('deleteCancelBtn');
+  const handle = document.getElementById('deleteSlideHandle');
+  const lockNote = document.getElementById('deleteConfirmLockNote');
+
+  if (title) title.textContent = t.del_modal_title;
+  if (account) account.hidden = true;
+  if (accountText) accountText.textContent = '';
+  if (verify) verify.hidden = false;
+  if (slide) slide.hidden = true;
+  if (lockNote) lockNote.hidden = false;
+  if (finalBtn) {
+    finalBtn.hidden = true;
+    finalBtn.disabled = true;
   }
+  if (cancelBtn) cancelBtn.disabled = false;
+  if (handle) handle.setAttribute('aria-label', t.del_slide_aria);
+  setDeleteCancelLabel(false);
+  resetDeleteSlide();
+  setDeleteModalStatus('', '');
+  overlay.classList.add('open');
+  lockPageScroll();
+  cancelBtn?.focus({ preventScroll: true });
+}
+
+function closeDeleteConfirmModal() {
+  const overlay = document.getElementById('deleteConfirmOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  unlockPageScroll();
+  resetDeleteSlide();
+  setDeleteModalStatus('', '');
+  const password = document.getElementById('directPassword');
+  if (password) password.value = '';
+}
+
+function cancelDeleteConfirmation() {
+  if (deleteInProgress) return;
+  if (deleteAuthAbort) {
+    deleteAuthAbort.abort();
+    deleteAuthAbort = null;
+  }
+  deleteAccessToken = '';
+  closeDeleteConfirmModal();
+}
+
+async function verifyDeleteAccount(email, password) {
+  const t = deleteTexts();
+  const verify = document.getElementById('deleteVerifyState');
+  const slide = document.getElementById('deleteSlideWrap');
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  const account = document.getElementById('deleteConfirmAccount');
+  const accountText = document.getElementById('deleteConfirmAccountText');
+  const title = document.getElementById('deleteConfirmTitle');
+  const handle = document.getElementById('deleteSlideHandle');
+
+  deleteAuthAbort = new AbortController();
+  const { signal } = deleteAuthAbort;
 
   try {
     const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password }),
+      signal
     });
     const authData = await authRes.json().catch(() => null);
 
@@ -935,12 +1119,84 @@ async function handleDirectDelete(event) {
       throw new Error('credentials');
     }
 
+    deleteAccessToken = authData.access_token;
+    deleteVerifiedEmail = (authData.user && authData.user.email ? authData.user.email : email).trim();
+
+    if (verify) verify.hidden = true;
+    if (title) title.textContent = t.del_modal_found_title;
+    if (account) account.hidden = false;
+    if (accountText) accountText.textContent = `${t.del_modal_account} ${deleteVerifiedEmail}`;
+    if (handle) handle.setAttribute('aria-label', t.del_slide_aria);
+    if (slide) slide.hidden = false;
+    if (finalBtn) {
+      finalBtn.hidden = false;
+      finalBtn.disabled = true;
+    }
+    setDeleteModalStatus('', '');
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    const isNetwork = error instanceof TypeError;
+    const known = {
+      credentials: t.direct_err_credentials,
+      confirm: t.direct_err_confirm
+    };
+    if (verify) verify.hidden = true;
+    if (title) title.textContent = t.del_modal_notfound_title;
+    if (slide) slide.hidden = true;
+    if (finalBtn) finalBtn.hidden = true;
+    const lockNote = document.getElementById('deleteConfirmLockNote');
+    if (lockNote) lockNote.hidden = true;
+    setDeleteCancelLabel(true);
+    setDeleteModalStatus('error', isNetwork ? t.direct_err_network : (known[error.message] || t.direct_err_credentials));
+  } finally {
+    deleteAuthAbort = null;
+  }
+}
+
+/* El formulario ya no borra: valida los datos, abre el modal y verifica la
+   cuenta. El borrado real solo ocurre tras deslizar y confirmar. */
+function handleDirectDelete(event) {
+  event.preventDefault();
+  const form = event.currentTarget || document.getElementById('directDeleteForm');
+  if (form && typeof form.checkValidity === 'function' && !form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+  const email = (document.getElementById('directEmail')?.value || '').trim();
+  const password = document.getElementById('directPassword')?.value || '';
+  if (!email || !password) return;
+  openDeleteConfirmModal(email);
+  verifyDeleteAccount(email, password);
+}
+
+/* Borrado real: usa el token verificado y ejecuta delete_my_account. */
+async function confirmDirectDelete() {
+  if (deleteInProgress || !deleteSlideConfirmed || !deleteAccessToken) return;
+  const t = deleteTexts();
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  const cancelBtn = document.getElementById('deleteCancelBtn');
+  const handle = document.getElementById('deleteSlideHandle');
+  const slide = document.getElementById('deleteSlideWrap');
+  const warn = document.getElementById('deleteConfirmWarn');
+  const account = document.getElementById('deleteConfirmAccount');
+  const title = document.getElementById('deleteConfirmTitle');
+  const reasonInput = (document.getElementById('directReason')?.value || '').trim();
+  const reason = reasonInput || 'web_user_request';
+
+  deleteInProgress = true;
+  if (finalBtn) finalBtn.disabled = true;
+  if (cancelBtn) cancelBtn.disabled = true;
+  if (handle) handle.setAttribute('aria-disabled', 'true');
+  setDeleteSlideStatus('', '');
+  setDeleteModalStatus('loading', t.del_modal_deleting);
+
+  try {
     const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/delete_my_account`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${authData.access_token}`
+        Authorization: `Bearer ${deleteAccessToken}`
       },
       body: JSON.stringify({ p_reason: reason })
     });
@@ -957,26 +1213,126 @@ async function handleDirectDelete(event) {
     // La cuenta ya no existe; cerramos la sesión por cortesía.
     fetch(`${SUPABASE_URL}/auth/v1/logout`, {
       method: 'POST',
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${authData.access_token}` }
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${deleteAccessToken}` }
     }).catch(() => {});
 
+    deleteAccessToken = '';
+    setDeleteModalStatus('success', t.direct_success);
+    if (title) title.textContent = t.del_modal_success_title;
+    if (account) account.hidden = true;
+    if (warn) warn.hidden = true;
+    if (slide) slide.hidden = true;
+    if (finalBtn) finalBtn.hidden = true;
+    const lockNote = document.getElementById('deleteConfirmLockNote');
+    if (lockNote) lockNote.hidden = true;
+    setDeleteCancelLabel(true);
+    const form = document.getElementById('directDeleteForm');
     if (form) form.reset();
-    setDirectStatus('success', t.direct_success);
+    const password = document.getElementById('directPassword');
+    if (password) password.value = '';
   } catch (error) {
+    const isNetwork = error instanceof TypeError;
     const known = {
       credentials: t.direct_err_credentials,
-      confirm: t.direct_err_confirm,
       exclusive: t.direct_err_exclusive,
       generic: t.direct_err_generic
     };
-    const isNetwork = error instanceof TypeError;
-    setDirectStatus('error', isNetwork ? t.direct_err_network : (known[error.message] || t.direct_err_generic));
+    setDeleteModalStatus('error', isNetwork ? t.direct_err_network : (known[error.message] || t.direct_err_generic));
+    if (finalBtn) finalBtn.disabled = false;
+    if (handle) handle.setAttribute('aria-disabled', 'false');
   } finally {
-    if (button) {
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
-    }
+    deleteInProgress = false;
+    if (cancelBtn) cancelBtn.disabled = false;
   }
+}
+
+/* Deslizador táctil, con ratón y con teclado (flechas, Inicio y Fin). */
+function initDeleteSlide() {
+  const track = document.getElementById('deleteSlideTrack');
+  const handle = document.getElementById('deleteSlideHandle');
+  const finalBtn = document.getElementById('deleteFinalBtn');
+  if (!track || !handle) return;
+
+  const release = (event) => {
+    if (!deleteSlidePointer || (event && event.pointerId !== deleteSlidePointer.id)) return;
+    deleteSlidePointer = null;
+    track.classList.remove('is-dragging');
+    if (deleteSlideConfirmed) return;
+    if (deleteSlideOffset >= deleteMaxTravel() * DELETE_SLIDE_RATIO) {
+      completeDeleteSlide();
+    } else {
+      resetDeleteSlide();
+      setDeleteSlideStatus('error', deleteTexts().del_slide_not);
+    }
+  };
+
+  handle.addEventListener('pointerdown', (event) => {
+    if (deleteInProgress || deleteSlideConfirmed) return;
+    event.preventDefault();
+    deleteSlidePointer = {
+      id: event.pointerId,
+      startX: event.clientX,
+      startOffset: deleteSlideOffset
+    };
+    handle.setPointerCapture?.(event.pointerId);
+    track.classList.add('is-dragging');
+    handle.focus({ preventScroll: true });
+  });
+
+  handle.addEventListener('pointermove', (event) => {
+    if (!deleteSlidePointer || event.pointerId !== deleteSlidePointer.id) return;
+    setDeleteSlideOffset(deleteSlidePointer.startOffset + (event.clientX - deleteSlidePointer.startX));
+  });
+
+  handle.addEventListener('pointerup', release);
+  handle.addEventListener('pointercancel', release);
+  handle.addEventListener('lostpointercapture', release);
+
+  handle.addEventListener('keydown', (event) => {
+    if (deleteInProgress) return;
+    const t = deleteTexts();
+    const max = deleteMaxTravel();
+    const step = Math.max(24, max * 0.12);
+
+    if (deleteSlideConfirmed) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        confirmDirectDelete();
+      } else if (event.key === 'ArrowLeft' || event.key === 'Home') {
+        event.preventDefault();
+        deleteSlideConfirmed = false;
+        track.classList.remove('is-confirmed');
+        setDeleteHandleIcon('arrow-right');
+        if (finalBtn) finalBtn.disabled = true;
+        setDeleteSlideOffset(0);
+        setDeleteSlideStatus('', '');
+      }
+      return;
+    }
+
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setDeleteSlideOffset(deleteSlideOffset + step);
+      if (deleteSlideOffset >= max - 1) completeDeleteSlide();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      setDeleteSlideOffset(deleteSlideOffset - step);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      completeDeleteSlide();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setDeleteSlideOffset(0);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setDeleteSlideStatus('error', t.del_slide_not);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (!track.offsetParent) return;
+    setDeleteSlideOffset(deleteSlideConfirmed ? deleteMaxTravel() : deleteSlideOffset);
+  });
 }
 
 /* Abre Gmail web con el mensaje ya redactado. Si el navegador bloquea la
@@ -1066,10 +1422,31 @@ function goToDeleteForm() {
   scrollToSection('directDeleteForm');
 }
 
+/* Mantiene el foco dentro del modal de borrado mientras está abierto. */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const overlay = document.getElementById('deleteConfirmOverlay');
+  if (!overlay || !overlay.classList.contains('open')) return;
+  const focusables = Array.from(
+    overlay.querySelectorAll('button:not([disabled]):not([hidden]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter(el => el.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
 /* --------------------------------------------------------------------------
    Inicialización
    -------------------------------------------------------------------------- */
 ensureVideoNotice();
+initDeleteSlide();
 applyTooltips();
 setLanguage(currentLang);
 hydrateIcons();

@@ -94,7 +94,7 @@
           <span class="danger-zone-icon" aria-hidden="true"><span data-icon="alert-triangle"></span></span>
           <div>
             <h3 data-i18n="direct_title">Borrado directo (inmediato)</h3>
-            <p data-i18n="direct_sub">Escribe el correo y la contraseña de tu cuenta. Verificaremos tu identidad y borraremos la cuenta y todos sus datos al instante.</p>
+            <p data-i18n="direct_sub">Escribe el correo y la contraseña de tu cuenta. Verificaremos tu identidad y te pediremos deslizar para confirmar. Nada se borra hasta que completes la confirmación.</p>
           </div>
         </div>
 
@@ -113,14 +113,9 @@
             <label for="directReason" data-i18n="direct_reason_lbl">Motivo (opcional)</label>
             <input type="text" id="directReason" maxlength="200" data-i18n-placeholder="del_ph_direct_reason" placeholder="Ej. Ya no uso la cuenta">
           </div>
-          <label class="check-row" for="directConfirm">
-            <input type="checkbox" id="directConfirm" required>
-            <span data-i18n="direct_confirm_lbl">Entiendo que se borrarán permanentemente mi cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</span>
-          </label>
           <p class="hint" data-i18n="direct_note">Solo funciona con cuentas de correo y contraseña. La cuenta exclusiva no se puede eliminar desde aquí.</p>
           <p class="hint" data-i18n="direct_privacy_note">Tu contraseña se envía cifrada directamente a Supabase para verificar tu identidad. Esta página no la guarda.</p>
-          <button type="submit" class="btn-danger" id="directDeleteBtn" data-tooltip="Eliminar mi cuenta y todos mis datos ahora"><span data-icon="trash"></span><span data-i18n="direct_btn">Eliminar mi cuenta ahora</span></button>
-          <div id="directDeleteStatus" class="form-status" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn-danger" id="directDeleteBtn" data-tooltip="Verificar mi cuenta y continuar"><span data-icon="trash"></span><span data-i18n="direct_btn">Eliminar mi cuenta ahora</span></button>
         </form>
       </div>
 
@@ -156,6 +151,39 @@
     </section>
   </main>
 
+  <div id="deleteConfirmOverlay" class="lightbox-overlay delete-confirm-overlay">
+    <div class="lightbox-box delete-confirm-box" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+      <div class="delete-confirm-icon" aria-hidden="true"><span data-icon="alert-triangle"></span></div>
+      <h2 class="delete-confirm-title" id="deleteConfirmTitle" data-i18n="del_modal_title">Confirma que es tu cuenta</h2>
+      <p class="delete-confirm-account" id="deleteConfirmAccount" hidden><span data-icon="check" aria-hidden="true"></span><span id="deleteConfirmAccountText"></span></p>
+      <p class="delete-confirm-warn" id="deleteConfirmWarn" data-i18n="del_modal_warn">Se borrarán permanentemente tu cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</p>
+      <p class="delete-confirm-lock" id="deleteConfirmLockNote" data-i18n="del_modal_lock_note">Por seguridad, la página queda bloqueada mientras confirmas. Nada se borra hasta que completes el deslizador.</p>
+
+      <div class="delete-verify" id="deleteVerifyState">
+        <span class="delete-spinner" aria-hidden="true"></span>
+        <span data-i18n="del_modal_verifying">Verificando tu cuenta…</span>
+      </div>
+
+      <div class="delete-slide" id="deleteSlideWrap" hidden>
+        <div class="delete-slide-track" id="deleteSlideTrack">
+          <span class="delete-slide-fill" aria-hidden="true"></span>
+          <span class="delete-slide-label" data-i18n="del_slide_lbl">Desliza el control hasta el final para confirmar</span>
+          <button type="button" class="delete-slide-handle" id="deleteSlideHandle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Desliza para confirmar la eliminación" data-tooltip="Desliza hasta el final para confirmar" data-tooltip-en="Slide all the way to the end to confirm">
+            <span data-icon="arrow-right"></span>
+          </button>
+        </div>
+        <p class="delete-slide-status" id="deleteSlideStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="form-status delete-confirm-status" id="deleteConfirmStatus" role="status" aria-live="polite"></div>
+
+      <div class="delete-confirm-actions">
+        <button type="button" class="btn-outline" id="deleteCancelBtn" onclick="cancelDeleteConfirmation()" data-tooltip="Cancelar y volver al formulario" data-tooltip-en="Cancel and return to the form"><span data-icon="x"></span><span id="deleteCancelLabel" data-i18n="del_modal_cancel">Cancelar</span></button>
+        <button type="button" class="btn-danger" id="deleteFinalBtn" onclick="confirmDirectDelete()" disabled data-tooltip="Borrar mi cuenta definitivamente" data-tooltip-en="Delete my account permanently"><span data-icon="trash"></span><span data-i18n="del_modal_final">Eliminar definitivamente</span></button>
+      </div>
+    </div>
+  </div>
+
   <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
     <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="pageInfoTitle">
       <button type="button" class="lightbox-close tooltip-bottom" onclick="closePageInfoModal()" aria-label="Cerrar" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
@@ -167,7 +195,7 @@
         <span class="help-option-num" aria-hidden="true">1</span>
         <div>
           <h3 data-i18n="help_del_o1_t">1. Borrado directo desde esta página (inmediato)</h3>
-          <p data-i18n="help_del_o1_d">Escribe tu correo y contraseña, marca la casilla de confirmación y pulsa Eliminar mi cuenta ahora. Verificamos tu identidad y borramos la cuenta y todos sus datos al instante.</p>
+          <p data-i18n="help_del_o1_d">Escribe tu correo y contraseña y pulsa Eliminar mi cuenta ahora. Verificamos tu identidad, te mostramos la cuenta encontrada y te pedimos deslizar un control para confirmar. Nada se borra hasta que completes esa confirmación.</p>
         </div>
       </div>
 
