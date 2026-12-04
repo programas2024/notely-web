@@ -92,13 +92,13 @@
       <div class="highlight-box support-contact-box">
         <h3><span data-icon="mail"></span><span data-i18n="support_contact_t">Contacto directo</span></h3>
         <p data-i18n="support_contact_d">También puedes escribirnos a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. Respondemos en un máximo de 7 días hábiles.</p>
-        <a href="mailto:joacoxx2340@gmail.com?subject=Soporte%20Notely" class="btn-primary" data-tooltip="Abrir el correo para escribir al soporte"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener" class="btn-primary" data-tooltip="Abrir Gmail con el mensaje ya redactado"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
       </div>
     </section>
 
     <section id="reportar">
       <h2 data-i18n="support_form_title">Reportar un problema</h2>
-      <p data-i18n="support_form_sub">Completa los campos y se abrirá tu correo con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.</p>
+      <p data-i18n="support_form_sub">Completa los campos y se abrirá <strong>Gmail</strong> con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.</p>
 
       <form id="supportForm" onsubmit="handleSupportRequest(event)">
         <div class="form-grid">
@@ -141,8 +141,9 @@
       </form>
 
       <div id="supportSuccessMsg" class="alert-success" data-i18n="support_success">
-        Reporte listo. Se abrirá tu correo con los datos. Si no se abre, escríbenos directamente a joacoxx2340@gmail.com.
+        Se abrió Gmail con el reporte ya redactado. Revisa el mensaje y pulsa Enviar. Si no se abrió, usa el enlace de abajo.
       </div>
+      <p class="email-fallback" hidden><a id="supportGmailFallback" href="https://mail.google.com/mail/?view=cm&fs=1&to=joacoxx2340%40gmail.com" target="_blank" rel="noopener" data-i18n="gmail_reopen">¿No se abrió Gmail? Ábrelo aquí</a></p>
     </section>
 
     <section id="preguntas">
@@ -194,7 +195,7 @@
       </ul>
       <div class="help-actions">
         <button type="button" class="btn-primary" onclick="goToSupportForm()"><span data-icon="arrow-right"></span><span data-i18n="support_help_go">Ir al formulario</span></button>
-        <a href="mailto:joacoxx2340@gmail.com?subject=Soporte%20Notely" class="btn-outline"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely" target="_blank" rel="noopener" class="btn-outline"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
       </div>
     </div>
   </div>

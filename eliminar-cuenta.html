@@ -125,7 +125,7 @@
       </div>
 
       <h3 class="section-subtitle" data-i18n="del_or">¿Prefieres solicitarlo por correo?</h3>
-      <p data-i18n="del_opt2_d">Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá tu correo con la solicitud ya redactada y tus datos escritos, lista para enviar.</p>
+      <p data-i18n="del_opt2_d">Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá <strong>Gmail</strong> con la solicitud ya redactada y tus datos escritos, lista para enviar.</p>
       <p class="hint" data-i18n="del_app_note">También puedes eliminar tu cuenta desde la app: abre <strong>Notely</strong>, toca tu <strong>foto de perfil</strong>, entra en las opciones de cuenta y pulsa <strong>Eliminar cuenta</strong>.</p>
 
       <form id="deleteForm" onsubmit="handleDeleteRequest(event)">
@@ -146,8 +146,9 @@
       </form>
 
       <div id="successMsg" class="alert-success" data-i18n="del_success">
-        Solicitud lista. Se abrirá tu aplicación de correo para enviar los datos al soporte de Notely. Procesaremos el borrado en un máximo de 7 días hábiles.
+        Se abrió Gmail con la solicitud ya redactada. Revisa el mensaje y pulsa Enviar. Procesaremos el borrado en un máximo de 7 días hábiles.
       </div>
+      <p class="email-fallback" hidden><a id="deleteGmailFallback" href="https://mail.google.com/mail/?view=cm&fs=1&to=joacoxx2340%40gmail.com" target="_blank" rel="noopener" data-i18n="gmail_reopen">¿No se abrió Gmail? Ábrelo aquí</a></p>
 
       <p class="help-note" data-i18n="help_del_note">Se eliminan de forma permanente: cuenta, notas, historias, comentarios, likes, perfil, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</p>
       <p class="help-note" data-i18n="help_del_time">Si no recibes respuesta, revisa la carpeta de spam o vuelve a escribirnos con el mismo correo.</p>
@@ -191,7 +192,7 @@
 
       <div class="help-actions">
         <button type="button" class="btn-primary" onclick="goToDeleteForm()"><span data-icon="arrow-right"></span><span data-i18n="help_del_go">Ir al borrado directo</span></button>
-        <a href="mailto:joacoxx2340@gmail.com?subject=Eliminaci%C3%B3n%20de%20cuenta%20Notely" class="btn-outline"><span data-icon="mail"></span><span data-i18n="help_del_contact">Escribir a soporte</span></a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Eliminaci%C3%B3n%20de%20cuenta%20Notely" target="_blank" rel="noopener" class="btn-outline" data-tooltip="Abrir Gmail con la solicitud ya redactada"><span data-icon="mail"></span><span data-i18n="help_del_contact">Escribir a soporte</span></a>
       </div>
     </div>
   </div>

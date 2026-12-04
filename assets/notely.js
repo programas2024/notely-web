@@ -337,7 +337,7 @@ const sharedTranslations = {
     direct_confirm_required: 'Marca la casilla para confirmar que entiendes que el borrado es permanente.',
     del_or: '¿Prefieres solicitarlo por correo?',
     del_opt2_t: 'Solicitud por correo (hasta 7 días hábiles)',
-    del_opt2_d: 'Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá tu correo con la solicitud ya redactada y tus datos escritos, lista para enviar.',
+    del_opt2_d: 'Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá <strong>Gmail</strong> con la solicitud ya redactada y tus datos escritos, lista para enviar.',
     del_app_note: 'También puedes eliminar tu cuenta desde la app: abre <strong>Notely</strong>, toca tu <strong>foto de perfil</strong>, entra en las opciones de cuenta y pulsa <strong>Eliminar cuenta</strong>.',
     del_mail: 'También puedes escribir directamente a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a> desde el correo asociado a tu cuenta.',
     lbl_user: 'Nombre de usuario (exactamente como aparece en la app) *',
@@ -351,13 +351,14 @@ const sharedTranslations = {
     del_ph_pass: 'Tu contraseña',
     del_ph_direct_reason: 'Ej. Ya no uso la cuenta',
     btn_del: 'Solicitar eliminación definitiva',
-    del_success: 'Solicitud lista. Se abrirá tu aplicación de correo para enviar los datos al soporte de Notely. Procesaremos el borrado en un máximo de 7 días hábiles.',
+    del_success: 'Se abrió Gmail con la solicitud ya redactada. Revisa el mensaje y pulsa Enviar. Procesaremos el borrado en un máximo de 7 días hábiles.',
+    gmail_reopen: '¿No se abrió Gmail? Ábrelo aquí',
     support_title: 'Soporte y reportes',
     support_intro: '¿Tienes un problema con la app o con esta página? Cuéntanos qué ocurre y te ayudaremos lo antes posible.',
     support_contact_t: 'Contacto directo',
     support_contact_d: 'También puedes escribirnos a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. Respondemos en un máximo de 7 días hábiles.',
     support_form_title: 'Reportar un problema',
-    support_form_sub: 'Completa los campos y se abrirá tu correo con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.',
+    support_form_sub: 'Completa los campos y se abrirá <strong>Gmail</strong> con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.',
     support_name: 'Tu nombre o usuario en la app',
     support_email_lbl: 'Tu correo de contacto *',
     support_type_lbl: '¿Qué tipo de problema tienes? *',
@@ -373,7 +374,7 @@ const sharedTranslations = {
     support_steps_hint: 'Si puedes, indica los pasos exactos para que podamos reproducir el problema.',
     support_form_note: 'Los campos con * son obligatorios. Nunca te pediremos tu contraseña por correo.',
     support_submit: 'Enviar reporte por correo',
-    support_success: 'Reporte listo. Se abrirá tu correo con los datos. Si no se abre, escríbenos directamente a joacoxx2340@gmail.com.',
+    support_success: 'Se abrió Gmail con el reporte ya redactado. Revisa el mensaje y pulsa Enviar. Si no se abrió, usa el enlace de abajo.',
     support_faq_title: 'Ayuda rápida',
     support_faq1_t: 'No puedo iniciar sesión',
     support_faq1_d: 'Revisa que tu correo y contraseña estén bien escritos. Si olvidaste la contraseña, usa la opción de recuperación en la pantalla de inicio de sesión. Si sigue fallando, envíanos tu nombre de usuario.',
@@ -513,7 +514,7 @@ const sharedTranslations = {
     direct_confirm_required: 'Check the box to confirm that you understand the deletion is permanent.',
     del_or: 'Prefer to request it by email?',
     del_opt2_t: 'Email request (up to 7 business days)',
-    del_opt2_d: 'Fill in the form with your <strong>username</strong>, <strong>encrypted ID</strong>, and reason. Your email client will open with the request already written and your details filled in, ready to send.',
+    del_opt2_d: 'Fill in the form with your <strong>username</strong>, <strong>encrypted ID</strong>, and reason. <strong>Gmail</strong> will open with the request already written and your details filled in, ready to send.',
     del_app_note: 'You can also delete your account from the app: open <strong>Notely</strong>, tap your <strong>profile photo</strong>, go to the account options, and tap <strong>Delete Account</strong>.',
     del_mail: 'You can also write directly to <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a> from the email associated with your account.',
     lbl_user: 'Username (exactly as shown in the app) *',
@@ -527,13 +528,14 @@ const sharedTranslations = {
     del_ph_pass: 'Your password',
     del_ph_direct_reason: 'E.g. I no longer use the account',
     btn_del: 'Request permanent deletion',
-    del_success: 'Request ready. Your email client will open to send the details to Notely Support. We will process the deletion within 7 business days.',
+    del_success: 'Gmail opened with the request already written. Review the message and press Send. We will process the deletion within 7 business days.',
+    gmail_reopen: 'Gmail did not open? Open it here',
     support_title: 'Support & reports',
     support_intro: 'Do you have a problem with the app or with this website? Tell us what is happening and we will help as soon as possible.',
     support_contact_t: 'Direct contact',
     support_contact_d: 'You can also email us at <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. We reply within 7 business days.',
     support_form_title: 'Report a problem',
-    support_form_sub: 'Fill in the fields and your email client will open with the report ready to send. The more details you give us, the faster we can help.',
+    support_form_sub: 'Fill in the fields and <strong>Gmail</strong> will open with the report ready to send. The more details you give us, the faster we can help.',
     support_name: 'Your name or in-app username',
     support_email_lbl: 'Your contact email *',
     support_type_lbl: 'What kind of problem do you have? *',
@@ -549,7 +551,7 @@ const sharedTranslations = {
     support_steps_hint: 'If possible, list the exact steps so we can reproduce the problem.',
     support_form_note: 'Fields marked with * are required. We will never ask for your password by email.',
     support_submit: 'Send report by email',
-    support_success: 'Report ready. Your email client will open with the details. If it does not open, email us directly at joacoxx2340@gmail.com.',
+    support_success: 'Gmail opened with the report already written. Review the message and press Send. If it did not open, use the link below.',
     support_faq_title: 'Quick help',
     support_faq1_t: 'I cannot log in',
     support_faq1_d: 'Check that your email and password are correct. If you forgot your password, use the recovery option on the app login screen. If it still fails, send us your username.',
@@ -977,19 +979,48 @@ async function handleDirectDelete(event) {
   }
 }
 
+/* Abre Gmail web con el mensaje ya redactado. Si el navegador bloquea la
+   pestaña, el enlace de respaldo queda visible debajo del formulario. */
+function buildGmailComposeUrl(subject, body) {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    tf: '1',
+    to: SUPPORT_EMAIL,
+    su: subject,
+    body
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+function openGmailDraft(subject, body, fallbackId) {
+  const url = buildGmailComposeUrl(subject, body);
+  const fallback = fallbackId ? document.getElementById(fallbackId) : null;
+  if (fallback) {
+    fallback.href = url;
+    fallback.hidden = false;
+  }
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 function handleDeleteRequest(event) {
   event.preventDefault();
   const username = document.getElementById('username').value.trim();
   const encryptedId = document.getElementById('encryptedId').value.trim();
   const reason = document.getElementById('reason').value.trim();
-  const subject = encodeURIComponent(`Account Deletion Request / Eliminación Notely - ${username}`);
-  const body = encodeURIComponent(
+  const subject = `Account Deletion Request / Eliminación Notely - ${username}`;
+  const body =
     'Hello Notely Support,\n\nI request the permanent deletion of my account and all associated data.\n\n' +
-    `• In-app Username: ${username}\n• Encrypted Profile ID: ${encryptedId}\n• Reason: ${reason}\n\nThank you.`
-  );
+    `• In-app Username: ${username}\n• Encrypted Profile ID: ${encryptedId}\n• Reason: ${reason}\n\nThank you.`;
+  openGmailDraft(subject, body, 'deleteGmailFallback');
   const success = document.getElementById('successMsg');
   if (success) success.style.display = 'block';
-  window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 /* --------------------------------------------------------------------------
@@ -1004,18 +1035,17 @@ function handleSupportRequest(event) {
   const description = document.getElementById('supportDescription')?.value.trim() || '';
   const steps = document.getElementById('supportSteps')?.value.trim() || 'Not provided';
 
-  const subject = encodeURIComponent(`Notely Support - ${type}`);
-  const body = encodeURIComponent(
+  const subject = `Notely Support - ${type}`;
+  const body =
     'Hello Notely Support,\n\n' +
     `• Name / username: ${name}\n• Contact email: ${email}\n• Problem type: ${type}\n\n` +
     `Description:\n${description}\n\n` +
     `Steps to reproduce:\n${steps}\n\n` +
-    '---\nSent from the Notely support page.'
-  );
+    '---\nSent from the Notely support page.';
+  openGmailDraft(subject, body, 'supportGmailFallback');
 
   const success = document.getElementById('supportSuccessMsg');
   if (success) success.style.display = 'block';
-  window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
 function scrollToSection(id) {
