@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte — Notely</title>
+  <meta name="description" content="Soporte oficial de Notely: reporta problemas de la app o de la página web, resuelve dudas y contacta al desarrollador.">
+  <meta name="theme-color" content="#6654E8">
+  <link rel="icon" type="image/png" href="img/icono_badge.png">
+  <link rel="apple-touch-icon" href="img/icono_badge.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soporte — Notely">
+  <meta property="og:description" content="Reporta problemas de la app o del sitio web y recibe ayuda del equipo de Notely.">
+  <meta property="og:image" content="img/icono_badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notely.css">
+</head>
+<body data-page="soporte">
+  <div class="top-bar">
+    <div class="top-left-group">
+      <button type="button" class="hamburger-btn tooltip-bottom" id="hamburgerBtn" onclick="openDrawer()" aria-expanded="false" aria-controls="sideDrawer" data-tooltip="Abrir menú"><span data-icon="menu"></span></button>
+      <div class="top-controls">
+        <div class="lang-buttons">
+          <span><span data-icon="globe"></span>Idioma / Language:</span>
+          <button type="button" class="lang-btn active tooltip-bottom" id="btn-es" onclick="setLanguage('es')" data-tooltip="Cambiar a Español">Español</button>
+          <button type="button" class="lang-btn tooltip-bottom" id="btn-en" onclick="setLanguage('en')" data-tooltip="Switch to English">English</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span><span data-icon="type"></span>A:</span>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(-0.1)" data-tooltip="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="resetFontSize()" data-tooltip="Tamaño normal">A</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(0.1)" data-tooltip="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Menú lateral">
+    <div class="drawer-top">
+      <div class="drawer-brand"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'"><span>Notely</span></div>
+      <button type="button" class="drawer-close tooltip-bottom" onclick="closeDrawer()" aria-label="Cerrar menú" data-tooltip="Cerrar menú"><span data-icon="x"></span></button>
+    </div>
+    <button type="button" class="drawer-video-btn" onclick="closeDrawer(); openVideoModal(0);"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+    <button type="button" class="drawer-help-btn" onclick="closeDrawer(); openPageInfoModal();"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+    <a href="index.html" onclick="closeDrawer()"><span data-icon="home"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html" onclick="closeDrawer()"><span data-icon="guide"></span><span data-i18n="nav_how">Cómo funciona</span></a>
+    <a href="creador.html" onclick="closeDrawer()"><span data-icon="user"></span><span data-i18n="nav_creator">Creador</span></a>
+    <a href="soporte.html" class="active" onclick="closeDrawer()"><span data-icon="help"></span><span data-i18n="nav_support">Soporte</span></a>
+    <a href="privacidad.html" onclick="closeDrawer()"><span data-icon="lock"></span><span data-i18n="nav_privacy">Privacidad</span></a>
+    <a href="eliminar-cuenta.html" onclick="closeDrawer()"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+  </aside>
+
+  <header class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-pill"><span data-icon="sparkles"></span><span data-i18n="hero_pill">Notas Privadas • Historias • Misiones Diarias • 100% Gratis</span></div>
+      <div class="hero-logo-frame" aria-label="Logo oficial de Notely">
+        <img id="heroLogoImg" src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hero-logo-fallback">N</span>
+      </div>
+      <h1 class="brand-display-title">Notely</h1>
+      <p class="hero-tagline" data-i18n="hero_sub">Escribe tus notas personales, comparte cuentos e historias con la comunidad, cumple misiones diarias y colecciona insignias, marcos y niveles VIP / SVIP con oro virtual.</p>
+      <div class="hero-highlights" aria-label="Características principales">
+        <span class="hl-item"><span data-icon="note"></span><span data-i18n="hl1">Notas privadas</span></span>
+        <span class="hl-item"><span data-icon="book"></span><span data-i18n="hl2">Historias</span></span>
+        <span class="hl-item"><span data-icon="target"></span><span data-i18n="hl3">Misiones diarias</span></span>
+        <span class="hl-item"><span data-icon="crown"></span><span data-i18n="hl4">VIP / SVIP</span></span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-video-hero" onclick="openVideoModal(0)" data-tooltip="Ver videos cortos paso a paso"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+        <a href="como-funciona.html" class="btn-hero-secondary"><span data-icon="grid"></span><span data-i18n="btn_how_page">Ver Módulos y Capturas</span></a>
+      </div>
+      <nav class="desktop-nav">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="creador.html" data-i18n="nav_creator">Creador</a>
+        <a href="soporte.html" class="active" aria-current="page" data-i18n="nav_support">Soporte</a>
+        <a href="privacidad.html" data-i18n="nav_privacy">Privacidad</a>
+        <a href="eliminar-cuenta.html" data-i18n="nav_delete">Cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="ayuda">
+      <h2 data-i18n="support_title">Soporte y reportes</h2>
+      <p data-i18n="support_intro">¿Tienes un problema con la app o con esta página? Cuéntanos qué ocurre y te ayudaremos lo antes posible.</p>
+
+      <div class="highlight-box support-contact-box">
+        <h3><span data-icon="mail"></span><span data-i18n="support_contact_t">Contacto directo</span></h3>
+        <p data-i18n="support_contact_d">También puedes escribirnos a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>. Respondemos en un máximo de 7 días hábiles.</p>
+        <a href="mailto:joacoxx2340@gmail.com?subject=Soporte%20Notely" class="btn-primary" data-tooltip="Abrir el correo para escribir al soporte"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
+      </div>
+    </section>
+
+    <section id="reportar">
+      <h2 data-i18n="support_form_title">Reportar un problema</h2>
+      <p data-i18n="support_form_sub">Completa los campos y se abrirá tu correo con el reporte listo para enviar. Cuanta más información nos des, más rápido podremos ayudarte.</p>
+
+      <form id="supportForm" onsubmit="handleSupportRequest(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="supportName" data-i18n="support_name">Tu nombre o usuario en la app</label>
+            <input type="text" id="supportName" autocomplete="name" data-i18n-placeholder="support_ph_name" placeholder="Ej. EscritorNotely">
+          </div>
+          <div class="form-group">
+            <label for="supportEmail" data-i18n="support_email_lbl">Tu correo de contacto *</label>
+            <input type="email" id="supportEmail" autocomplete="email" required data-i18n-placeholder="support_ph_email" placeholder="tucorreo@ejemplo.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="supportType" data-i18n="support_type_lbl">¿Qué tipo de problema tienes? *</label>
+          <select id="supportType" required>
+            <option value="app" data-i18n="support_type_app">Error o fallo en la app</option>
+            <option value="web" data-i18n="support_type_web">Error en la página web</option>
+            <option value="account" data-i18n="support_type_account">Problema con mi cuenta o acceso</option>
+            <option value="content" data-i18n="support_type_content">Reportar una historia, usuario o comentario</option>
+            <option value="suggestion" data-i18n="support_type_suggestion">Sugerencia o mejora</option>
+            <option value="other" data-i18n="support_type_other">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="supportDescription" data-i18n="support_desc_lbl">Describe el problema *</label>
+          <span class="hint" data-i18n="support_desc_hint">Incluye qué estabas haciendo, qué esperabas que pasara y qué mensaje de error viste.</span>
+          <textarea id="supportDescription" rows="4" required data-i18n-placeholder="support_ph_desc" placeholder="Cuéntanos qué pasó y qué mensaje de error viste..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="supportSteps" data-i18n="support_steps_lbl">Pasos para reproducirlo (opcional)</label>
+          <span class="hint" data-i18n="support_steps_hint">Si puedes, indica los pasos exactos para que podamos reproducir el problema.</span>
+          <textarea id="supportSteps" rows="3" data-i18n-placeholder="support_ph_steps" placeholder="1. Abrí la app... 2. Toqué Perfil... 3. Vi el error..."></textarea>
+        </div>
+
+        <p class="hint" data-i18n="support_form_note">Los campos con * son obligatorios. Nunca te pediremos tu contraseña por correo.</p>
+        <button type="submit" class="btn-primary"><span data-icon="mail"></span><span data-i18n="support_submit">Enviar reporte por correo</span></button>
+      </form>
+
+      <div id="supportSuccessMsg" class="alert-success" data-i18n="support_success">
+        Reporte listo. Se abrirá tu correo con los datos. Si no se abre, escríbenos directamente a joacoxx2340@gmail.com.
+      </div>
+    </section>
+
+    <section id="preguntas">
+      <h2 data-i18n="support_faq_title">Ayuda rápida</h2>
+      <div class="features-grid support-faq-grid">
+        <div class="feature-card">
+          <span class="feature-icon" data-icon="help" aria-hidden="true"></span>
+          <h3 data-i18n="support_faq1_t">No puedo iniciar sesión</h3>
+          <p data-i18n="support_faq1_d">Revisa que tu correo y contraseña estén bien escritos. Si olvidaste la contraseña, usa la opción de recuperación en la pantalla de inicio de sesión. Si sigue fallando, envíanos tu nombre de usuario.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" data-icon="trash" aria-hidden="true"></span>
+          <h3 data-i18n="support_faq2_t">Quiero eliminar mi cuenta</h3>
+          <p data-i18n="support_faq2_d">Puedes borrarla al instante desde la app o desde la <a href="eliminar-cuenta.html">página de Cuenta</a> con tu correo y contraseña; también puedes solicitar el borrado por correo. La eliminación es permanente.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" data-icon="flag" aria-hidden="true"></span>
+          <h3 data-i18n="support_faq3_t">Reportar contenido o a un usuario</h3>
+          <p data-i18n="support_faq3_d">Envíanos el nombre del usuario y el título de la historia o una captura del comentario. Revisaremos el caso según las normas de la comunidad.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon" data-icon="refresh" aria-hidden="true"></span>
+          <h3 data-i18n="support_faq4_t">La página no carga bien</h3>
+          <p data-i18n="support_faq4_d">Actualiza la página, prueba con otro navegador o desactiva bloqueadores. Si continúa, cuéntanos tu dispositivo, navegador y qué ves en pantalla.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2 data-i18n="support_cta_title">Tu privacidad también importa</h2>
+      <p data-i18n="support_cta_text">Consulta cómo tratamos tus datos o solicita la eliminación de tu cuenta cuando lo necesites.</p>
+      <div class="cta-actions">
+        <a href="privacidad.html" class="btn-outline"><span data-icon="lock"></span><span data-i18n="footer_privacy">Privacidad</span></a>
+        <a href="eliminar-cuenta.html" class="btn-primary" data-tooltip="Ir a la página para eliminar tu cuenta"><span data-icon="trash"></span><span data-i18n="support_cta_delete">Eliminar mi cuenta</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="pageInfoTitle">
+      <button type="button" class="lightbox-close tooltip-bottom" onclick="closePageInfoModal()" aria-label="Cerrar" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
+      <div class="info-modal-icon" aria-hidden="true"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
+      <div class="info-modal-title" id="pageInfoTitle" data-i18n="support_help_title">Cómo pedir ayuda</div>
+      <p class="help-intro" data-i18n="support_help_intro">Esta página sirve para reportar problemas con la app o con el sitio web:</p>
+      <ul class="info-modal-list">
+        <li data-i18n="support_help_li1"><strong>Formulario:</strong> elige el tipo de problema, descríbelo y envía el reporte por correo.</li>
+        <li data-i18n="support_help_li2"><strong>Correo directo:</strong> también puedes escribir a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.</li>
+        <li data-i18n="support_help_li3"><strong>Respuesta:</strong> revisamos todos los reportes en un máximo de 7 días hábiles.</li>
+      </ul>
+      <div class="help-actions">
+        <button type="button" class="btn-primary" onclick="goToSupportForm()"><span data-icon="arrow-right"></span><span data-i18n="support_help_go">Ir al formulario</span></button>
+        <a href="mailto:joacoxx2340@gmail.com?subject=Soporte%20Notely" class="btn-outline"><span data-icon="mail"></span><span data-i18n="support_help_contact">Escribir a soporte</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoOverlay" class="lightbox-overlay" onclick="handleVideoBackdropClick(event)">
+    <div class="lightbox-box video-modal-box" role="dialog" aria-modal="true" aria-label="Videos cortos de Notely">
+      <button type="button" class="lightbox-close tooltip-bottom" onclick="closeVideoModal()" aria-label="Cerrar video" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
+      <div class="video-chapters" id="videoChaptersBar">
+        <button type="button" class="chapter-btn active" onclick="selectVideoChapter(0)" data-i18n="vid_tab_0">1. Registrarse</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(1)" data-i18n="vid_tab_1">2. Iniciar sesión</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(2)" data-i18n="vid_tab_2">3. Contraseña</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(3)" data-i18n="vid_tab_3">4. Escribir nota</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(4)" data-i18n="vid_tab_4">5. Ver publicaciones</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(5)" data-i18n="vid_tab_5">6. Perfil</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(6)" data-i18n="vid_tab_6">7. Ranking</button>
+      </div>
+      <div class="video-stage">
+        <video id="demoVideoPlayer" controls playsinline preload="none"><source id="demoVideoSource" type="video/mp4"></video>
+        <div class="video-notice">
+          <span class="video-notice-icon" data-icon="play" aria-hidden="true"></span>
+          <strong>Próximamente</strong>
+          <p>Estamos grabando los tutoriales paso a paso. Muy pronto podrás verlos aquí.</p>
+        </div>
+      </div>
+      <p class="lightbox-caption" id="videoChapterTitle">1. Registrarse en Notely</p>
+      <p class="video-desc-text" id="videoChapterDesc">Cómo crear tu cuenta nueva paso a paso con correo y contraseña.</p>
+      <div class="video-nav-bar">
+        <button type="button" class="zoom-btn" id="prevVideoBtn" onclick="stepVideoChapter(-1)"><span data-icon="arrow-left"></span><span data-i18n="vid_prev">Anterior</span></button>
+        <span class="video-counter" id="videoCounterLabel">1 / 7</span>
+        <button type="button" class="zoom-btn" id="nextVideoBtn" onclick="stepVideoChapter(1)"><span data-i18n="vid_next">Siguiente</span><span data-icon="arrow-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-help" onclick="openPageInfoModal()" data-tooltip="Cómo reportar un problema paso a paso"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html"><span class="nav-icon" data-icon="guide" aria-hidden="true"></span><span data-i18n="nav_how_short">Guía</span></a>
+    <a href="creador.html"><span class="nav-icon" data-icon="user" aria-hidden="true"></span><span data-i18n="nav_creator_short">Creador</span></a>
+    <a href="soporte.html" class="active" aria-current="page"><span class="nav-icon" data-icon="help" aria-hidden="true"></span><span data-i18n="nav_support_short">Soporte</span></a>
+    <a href="privacidad.html"><span class="nav-icon" data-icon="lock" aria-hidden="true"></span><span data-i18n="nav_privacy_short">Privacidad</span></a>
+    <a href="eliminar-cuenta.html"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span data-i18n="nav_delete_short">Cuenta</span></a>
+  </nav>
+
+  <footer>
+    <p>&copy; 2026 <strong>Notely</strong> • Jhonnatan Ceron Amariles</p>
+    <p class="footer-rights" data-i18n="footer_rights">Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
+      <a href="eliminar-cuenta.html" data-i18n="footer_delete">Eliminar cuenta</a>
+      <a href="soporte.html" data-i18n="footer_contact">Soporte</a>
+    </div>
+  </footer>
+
+  <script src="assets/notely.js"></script>
+</body>
+</html>

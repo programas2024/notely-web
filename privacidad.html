@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacidad — Notely</title>
+  <meta name="description" content="Política de privacidad y moderación de Notely: datos que usamos, proveedores, seguridad, derechos y contacto.">
+  <meta name="theme-color" content="#6654E8">
+  <link rel="icon" type="image/png" href="img/icono_badge.png">
+  <link rel="apple-touch-icon" href="img/icono_badge.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacidad — Notely">
+  <meta property="og:description" content="Cómo Notely protege tus datos y modera la comunidad.">
+  <meta property="og:image" content="img/icono_badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notely.css">
+</head>
+<body data-page="privacidad">
+  <div class="top-bar">
+    <div class="top-left-group">
+      <button type="button" class="hamburger-btn tooltip-bottom" id="hamburgerBtn" onclick="openDrawer()" aria-expanded="false" aria-controls="sideDrawer" data-tooltip="Abrir menú"><span data-icon="menu"></span></button>
+      <div class="top-controls">
+        <div class="lang-buttons">
+          <span><span data-icon="globe"></span>Idioma / Language:</span>
+          <button type="button" class="lang-btn active tooltip-bottom" id="btn-es" onclick="setLanguage('es')" data-tooltip="Cambiar a Español">Español</button>
+          <button type="button" class="lang-btn tooltip-bottom" id="btn-en" onclick="setLanguage('en')" data-tooltip="Switch to English">English</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span><span data-icon="type"></span>A:</span>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(-0.1)" data-tooltip="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="resetFontSize()" data-tooltip="Tamaño normal">A</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(0.1)" data-tooltip="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Menú lateral">
+    <div class="drawer-top">
+      <div class="drawer-brand"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'"><span>Notely</span></div>
+      <button type="button" class="drawer-close tooltip-bottom" onclick="closeDrawer()" aria-label="Cerrar menú" data-tooltip="Cerrar menú"><span data-icon="x"></span></button>
+    </div>
+    <button type="button" class="drawer-video-btn" onclick="closeDrawer(); openVideoModal(0);"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+    <button type="button" class="drawer-help-btn" onclick="closeDrawer(); openPageInfoModal();"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+    <a href="index.html" onclick="closeDrawer()"><span data-icon="home"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html" onclick="closeDrawer()"><span data-icon="guide"></span><span data-i18n="nav_how">Cómo funciona</span></a>
+    <a href="creador.html" onclick="closeDrawer()"><span data-icon="user"></span><span data-i18n="nav_creator">Creador</span></a>
+    <a href="soporte.html" onclick="closeDrawer()"><span data-icon="help"></span><span data-i18n="nav_support">Soporte</span></a>
+    <a href="privacidad.html" class="active" onclick="closeDrawer()"><span data-icon="lock"></span><span data-i18n="nav_privacy">Privacidad</span></a>
+    <a href="eliminar-cuenta.html" onclick="closeDrawer()"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+  </aside>
+
+<header class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-pill"><span data-icon="sparkles"></span><span data-i18n="hero_pill">Notas Privadas • Historias • Misiones Diarias • 100% Gratis</span></div>
+      <div class="hero-logo-frame" aria-label="Logo oficial de Notely">
+        <img id="heroLogoImg" src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hero-logo-fallback">N</span>
+      </div>
+      <h1 class="brand-display-title">Notely</h1>
+      <p class="hero-tagline" data-i18n="hero_sub">Escribe tus notas personales, comparte cuentos e historias con la comunidad, cumple misiones diarias y colecciona insignias, marcos y niveles VIP / SVIP con oro virtual.</p>
+      <div class="hero-highlights" aria-label="Características principales">
+        <span class="hl-item"><span data-icon="note"></span><span data-i18n="hl1">Notas privadas</span></span>
+        <span class="hl-item"><span data-icon="book"></span><span data-i18n="hl2">Historias</span></span>
+        <span class="hl-item"><span data-icon="target"></span><span data-i18n="hl3">Misiones diarias</span></span>
+        <span class="hl-item"><span data-icon="crown"></span><span data-i18n="hl4">VIP / SVIP</span></span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-video-hero" onclick="openVideoModal(0)"  data-tooltip="Ver videos cortos paso a paso"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+        <a href="como-funciona.html" class="btn-hero-secondary"><span data-icon="grid"></span><span data-i18n="btn_how_page">Ver Módulos y Capturas</span></a>
+      </div>
+      <nav class="desktop-nav">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="creador.html" data-i18n="nav_creator">Creador</a>
+        <a href="soporte.html" data-i18n="nav_support">Soporte</a>
+        <a href="privacidad.html" class="active" aria-current="page" data-i18n="nav_privacy">Privacidad</a>
+        <a href="eliminar-cuenta.html" data-i18n="nav_delete">Cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 data-i18n="priv_title">Política de Privacidad y Moderación</h2>
+      <p><strong data-i18n="priv_update">Última actualización: Diciembre de 2026</strong></p>
+      <p data-i18n="priv_p1">Esta Política de Privacidad explica cómo <strong>Notely</strong> (desarrollada por <strong>Jhonnatan Ceron Amariles</strong>) protege y gestiona la información de sus usuarios.</p>
+      <ul>
+        <li data-i18n="priv_li1"><strong>Datos de acceso:</strong> Correo electrónico y contraseña cifrada para iniciar sesión y recuperar tu cuenta. El correo electrónico es privado y solo es visible para el dueño de la cuenta.</li>
+        <li data-i18n="priv_li2"><strong>Perfil y actividad:</strong> Nombre de usuario, avatar interno, ID cifrado, enlaces sociales opcionales, notas privadas, publicaciones públicas, likes, favoritos y progreso de misiones.</li>
+        <li data-i18n="priv_li3"><strong>Sin venta de datos:</strong> No vendemos ni compartimos tus datos personales con terceros con fines publicitarios.</li>
+        <li data-i18n="priv_li4"><strong>Moderación y reportes (UGC):</strong> Está prohibido publicar discurso de odio, acoso, contenido sexual explícito, violencia extrema o spam. Los reportes enviados desde la app se revisan en menos de 24 horas.</li>
+        <li data-i18n="priv_li5"><strong>Responsable del tratamiento:</strong> Jhonnatan Ceron Amariles, desarrollador independiente de Notely, con contacto en <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.</li>
+        <li data-i18n="priv_li6"><strong>Proveedores tecnológicos:</strong> Usamos Supabase para autenticación y base de datos, Google Fonts para tipografía. Estos servicios procesan únicamente los datos necesarios para funcionar.</li>
+        <li data-i18n="priv_li7"><strong>Conservación:</strong> Mantenemos tus datos mientras tu cuenta esté activa. Si eliminas tu cuenta, borramos tu perfil, notas, publicaciones, reacciones y progreso asociado, salvo obligaciones legales o registros de seguridad anonimizados.</li>
+        <li data-i18n="priv_li8"><strong>Tus derechos:</strong> Puedes acceder, corregir o eliminar tu información desde la app, desde la página <a href="eliminar-cuenta.html">Cuenta</a> (borrado directo o solicitud por correo) o escribiendo al correo de soporte.</li>
+        <li data-i18n="priv_li9"><strong>Seguridad:</strong> La sesión se guarda cifrada en el dispositivo, las contraseñas se gestionan con Supabase Auth y las tablas aplican reglas de acceso por fila (RLS). Nunca pedimos tu contraseña por correo ni por teléfono.</li>
+        <li data-i18n="priv_li10"><strong>Menores de edad:</strong> Notely no está dirigida a menores de 13 años. Si detectamos una cuenta de un menor, podemos suspenderla y eliminar sus datos.</li>
+        <li data-i18n="priv_li11"><strong>Cambios:</strong> Si modificamos esta política, actualizaremos la fecha de la parte superior y avisaremos dentro de la app cuando el cambio sea importante.</li>
+        <li data-i18n="priv_li12"><strong>Contacto de privacidad:</strong> Para cualquier duda escribe a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
+    <div class="lightbox-box" role="dialog" aria-modal="true">
+      <button type="button" class="lightbox-close" onclick="closePageInfoModal()" aria-label="Cerrar"><span data-icon="x"></span></button>
+      <div class="info-modal-icon"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
+      <div class="info-modal-title" data-i18n="modal_page_title">¿Qué hace esta página?</div>
+      <p style="text-align: center;" data-i18n="modal_page_sub">Esta es la página oficial de <strong>Notely</strong>:</p>
+      <div class="help-actions">
+        <a href="soporte.html" class="btn-primary"><span data-icon="help"></span><span data-i18n="modal_page_support">Ir a Soporte</span></a>
+        <button type="button" class="zoom-btn" onclick="closePageInfoModal()" data-i18n="modal_page_ok">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoOverlay" class="lightbox-overlay" onclick="handleVideoBackdropClick(event)">
+    <div class="lightbox-box video-modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="lightbox-close" onclick="closeVideoModal()" aria-label="Cerrar video"><span data-icon="x"></span></button>
+      <div class="video-chapters" id="videoChaptersBar">
+        <button type="button" class="chapter-btn active" onclick="selectVideoChapter(0)" data-i18n="vid_tab_0">1. Registrarse</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(1)" data-i18n="vid_tab_1">2. Iniciar sesión</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(2)" data-i18n="vid_tab_2">3. Contraseña</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(3)" data-i18n="vid_tab_3">4. Escribir nota</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(4)" data-i18n="vid_tab_4">5. Ver publicaciones</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(5)" data-i18n="vid_tab_5">6. Perfil</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(6)" data-i18n="vid_tab_6">7. Ranking</button>
+      </div>
+      <div class="video-stage">
+        <video id="demoVideoPlayer" controls playsinline preload="none"><source id="demoVideoSource" type="video/mp4"></video>
+        <div class="video-notice">
+          <span class="video-notice-icon" data-icon="play" aria-hidden="true"></span>
+          <strong>Próximamente</strong>
+          <p>Estamos grabando los tutoriales paso a paso. Muy pronto podrás verlos aquí.</p>
+        </div>
+      </div>
+      <p class="lightbox-caption" id="videoChapterTitle">1. Registrarse en Notely</p>
+      <p class="video-desc-text" id="videoChapterDesc">Cómo crear tu cuenta nueva paso a paso con correo y contraseña.</p>
+      <div class="video-nav-bar">
+        <button type="button" class="zoom-btn" id="prevVideoBtn" onclick="stepVideoChapter(-1)"><span data-icon="arrow-left"></span><span data-i18n="vid_prev">Anterior</span></button>
+        <span class="video-counter" id="videoCounterLabel">1 / 7</span>
+        <button type="button" class="zoom-btn" id="nextVideoBtn" onclick="stepVideoChapter(1)"><span data-i18n="vid_next">Siguiente</span><span data-icon="arrow-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-help" onclick="openPageInfoModal()"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html"><span class="nav-icon" data-icon="guide" aria-hidden="true"></span><span data-i18n="nav_how_short">Cómo funciona</span></a>
+    <a href="creador.html"><span class="nav-icon" data-icon="user" aria-hidden="true"></span><span data-i18n="nav_creator_short">Creador</span></a>
+    <a href="soporte.html"><span class="nav-icon" data-icon="help" aria-hidden="true"></span><span data-i18n="nav_support_short">Soporte</span></a>
+    <a href="privacidad.html" class="active" aria-current="page"><span class="nav-icon" data-icon="lock" aria-hidden="true"></span><span data-i18n="nav_privacy_short">Privacidad</span></a>
+    <a href="eliminar-cuenta.html"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span data-i18n="nav_delete_short">Cuenta</span></a>
+  </nav>
+
+  <footer>
+    <p>&copy; 2026 <strong>Notely</strong> • Jhonnatan Ceron Amariles</p>
+    <p class="footer-rights" data-i18n="footer_rights">Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
+      <a href="eliminar-cuenta.html" data-i18n="footer_delete">Eliminar cuenta</a>
+      <a href="soporte.html" data-i18n="footer_contact">Soporte</a>
+    </div>
+  </footer>
+
+  <script src="assets/notely.js"></script>
+</body>
+</html>

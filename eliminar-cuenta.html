@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cuenta — Notely</title>
+  <meta name="description" content="Elimina tu cuenta de Notely y todos tus datos: borrado directo inmediato o solicitud por correo.">
+  <meta name="theme-color" content="#6654E8">
+  <link rel="icon" type="image/png" href="img/icono_badge.png">
+  <link rel="apple-touch-icon" href="img/icono_badge.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mi Cuenta — Notely">
+  <meta property="og:description" content="Elimina tu cuenta de Notely de forma directa o solicita el borrado por correo.">
+  <meta property="og:image" content="img/icono_badge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notely.css">
+</head>
+<body data-page="eliminar-cuenta">
+  <div class="top-bar">
+    <div class="top-left-group">
+      <button type="button" class="hamburger-btn tooltip-bottom" id="hamburgerBtn" onclick="openDrawer()" aria-expanded="false" aria-controls="sideDrawer" data-tooltip="Abrir menú"><span data-icon="menu"></span></button>
+      <div class="top-controls">
+        <div class="lang-buttons">
+          <span><span data-icon="globe"></span>Idioma / Language:</span>
+          <button type="button" class="lang-btn active tooltip-bottom" id="btn-es" onclick="setLanguage('es')" data-tooltip="Cambiar a Español">Español</button>
+          <button type="button" class="lang-btn tooltip-bottom" id="btn-en" onclick="setLanguage('en')" data-tooltip="Switch to English">English</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span><span data-icon="type"></span>A:</span>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(-0.1)" data-tooltip="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="resetFontSize()" data-tooltip="Tamaño normal">A</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(0.1)" data-tooltip="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Menú lateral">
+    <div class="drawer-top">
+      <div class="drawer-brand"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'"><span>Notely</span></div>
+      <button type="button" class="drawer-close tooltip-bottom" onclick="closeDrawer()" aria-label="Cerrar menú" data-tooltip="Cerrar menú"><span data-icon="x"></span></button>
+    </div>
+    <button type="button" class="drawer-video-btn" onclick="closeDrawer(); openVideoModal(0);"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+    <button type="button" class="drawer-help-btn" onclick="closeDrawer(); openPageInfoModal();"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+    <a href="index.html" onclick="closeDrawer()"><span data-icon="home"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html" onclick="closeDrawer()"><span data-icon="guide"></span><span data-i18n="nav_how">Cómo funciona</span></a>
+    <a href="creador.html" onclick="closeDrawer()"><span data-icon="user"></span><span data-i18n="nav_creator">Creador</span></a>
+    <a href="soporte.html" onclick="closeDrawer()"><span data-icon="help"></span><span data-i18n="nav_support">Soporte</span></a>
+    <a href="privacidad.html" onclick="closeDrawer()"><span data-icon="lock"></span><span data-i18n="nav_privacy">Privacidad</span></a>
+    <a href="eliminar-cuenta.html" class="active" onclick="closeDrawer()"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+  </aside>
+
+  <header class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-pill"><span data-icon="sparkles"></span><span data-i18n="hero_pill">Notas Privadas • Historias • Misiones Diarias • 100% Gratis</span></div>
+      <div class="hero-logo-frame" aria-label="Logo oficial de Notely">
+        <img id="heroLogoImg" src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hero-logo-fallback">N</span>
+      </div>
+      <h1 class="brand-display-title">Notely</h1>
+      <p class="hero-tagline" data-i18n="hero_sub">Escribe tus notas personales, comparte cuentos e historias con la comunidad, cumple misiones diarias y colecciona insignias, marcos y niveles VIP / SVIP con oro virtual.</p>
+      <div class="hero-highlights" aria-label="Características principales">
+        <span class="hl-item"><span data-icon="note"></span><span data-i18n="hl1">Notas privadas</span></span>
+        <span class="hl-item"><span data-icon="book"></span><span data-i18n="hl2">Historias</span></span>
+        <span class="hl-item"><span data-icon="target"></span><span data-i18n="hl3">Misiones diarias</span></span>
+        <span class="hl-item"><span data-icon="crown"></span><span data-i18n="hl4">VIP / SVIP</span></span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-video-hero" onclick="openVideoModal(0)"  data-tooltip="Ver videos cortos paso a paso"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+        <a href="como-funciona.html" class="btn-hero-secondary"><span data-icon="grid"></span><span data-i18n="btn_how_page">Ver Módulos y Capturas</span></a>
+      </div>
+      <nav class="desktop-nav">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="creador.html" data-i18n="nav_creator">Creador</a>
+        <a href="soporte.html" data-i18n="nav_support">Soporte</a>
+        <a href="privacidad.html" data-i18n="nav_privacy">Privacidad</a>
+        <a href="eliminar-cuenta.html" class="active" aria-current="page" data-i18n="nav_delete">Cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="eliminar">
+      <h2 data-i18n="del_title">Eliminar mi cuenta</h2>
+      <p data-i18n="del_intro">Desde esta página puedes eliminar tu cuenta de <strong>Notely</strong> y todos tus datos. Elige la opción que prefieras: borrado directo ahora mismo o solicitud por correo.</p>
+
+      <div class="danger-zone">
+        <div class="danger-zone-head">
+          <span class="danger-zone-icon" aria-hidden="true"><span data-icon="alert-triangle"></span></span>
+          <div>
+            <h3 data-i18n="direct_title">Borrado directo (inmediato)</h3>
+            <p data-i18n="direct_sub">Escribe el correo y la contraseña de tu cuenta. Verificaremos tu identidad y borraremos la cuenta y todos sus datos al instante.</p>
+          </div>
+        </div>
+
+        <form id="directDeleteForm" onsubmit="handleDirectDelete(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="directEmail" data-i18n="direct_email_lbl">Correo de tu cuenta *</label>
+              <input type="email" id="directEmail" autocomplete="email" required data-i18n-placeholder="del_ph_email" placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div class="form-group">
+              <label for="directPassword" data-i18n="direct_pass_lbl">Contraseña *</label>
+              <input type="password" id="directPassword" autocomplete="current-password" required data-i18n-placeholder="del_ph_pass" placeholder="Tu contraseña">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="directReason" data-i18n="direct_reason_lbl">Motivo (opcional)</label>
+            <input type="text" id="directReason" maxlength="200" data-i18n-placeholder="del_ph_direct_reason" placeholder="Ej. Ya no uso la cuenta">
+          </div>
+          <label class="check-row" for="directConfirm">
+            <input type="checkbox" id="directConfirm" required>
+            <span data-i18n="direct_confirm_lbl">Entiendo que se borrarán permanentemente mi cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</span>
+          </label>
+          <p class="hint" data-i18n="direct_note">Solo funciona con cuentas de correo y contraseña. La cuenta exclusiva no se puede eliminar desde aquí.</p>
+          <p class="hint" data-i18n="direct_privacy_note">Tu contraseña se envía cifrada directamente a Supabase para verificar tu identidad. Esta página no la guarda.</p>
+          <button type="submit" class="btn-danger" id="directDeleteBtn" data-tooltip="Eliminar mi cuenta y todos mis datos ahora"><span data-icon="trash"></span><span data-i18n="direct_btn">Eliminar mi cuenta ahora</span></button>
+          <div id="directDeleteStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <h3 class="section-subtitle" data-i18n="del_or">¿Prefieres solicitarlo por correo?</h3>
+      <p data-i18n="del_opt2_d">Completa el formulario con tu <strong>nombre de usuario</strong>, tu <strong>ID cifrado</strong> y el motivo. Se abrirá tu correo con la solicitud ya redactada y tus datos escritos, lista para enviar.</p>
+      <p class="hint" data-i18n="del_app_note">También puedes eliminar tu cuenta desde la app: abre <strong>Notely</strong>, toca tu <strong>foto de perfil</strong>, entra en las opciones de cuenta y pulsa <strong>Eliminar cuenta</strong>.</p>
+
+      <form id="deleteForm" onsubmit="handleDeleteRequest(event)">
+        <div class="form-group">
+          <label for="username" data-i18n="lbl_user">Nombre de usuario (exactamente como aparece en la app) *</label>
+          <input type="text" id="username" autocomplete="username" required data-i18n-placeholder="del_ph_user" placeholder="Ej. EscritorNotely">
+        </div>
+        <div class="form-group">
+          <label for="encryptedId" data-i18n="lbl_id">ID cifrado de tu perfil *</label>
+          <span class="hint" data-i18n="hint_id">Es el código identificador único que aparece en tu perfil al iniciar sesión en Notely.</span>
+          <input type="text" id="encryptedId" required data-i18n-placeholder="del_ph_id" placeholder="ID cifrado / Encrypted ID">
+        </div>
+        <div class="form-group">
+          <label for="reason" data-i18n="lbl_reason">Motivo de la eliminación *</label>
+          <textarea id="reason" rows="3" required data-i18n-placeholder="del_ph_reason" placeholder="Motivo / Reason..."></textarea>
+        </div>
+        <button type="submit" class="btn-danger"><span data-icon="trash"></span><span data-i18n="btn_del">Solicitar eliminación definitiva</span></button>
+      </form>
+
+      <div id="successMsg" class="alert-success" data-i18n="del_success">
+        Solicitud lista. Se abrirá tu aplicación de correo para enviar los datos al soporte de Notely. Procesaremos el borrado en un máximo de 7 días hábiles.
+      </div>
+
+      <p class="help-note" data-i18n="help_del_note">Se eliminan de forma permanente: cuenta, notas, historias, comentarios, likes, perfil, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</p>
+      <p class="help-note" data-i18n="help_del_time">Si no recibes respuesta, revisa la carpeta de spam o vuelve a escribirnos con el mismo correo.</p>
+      <p data-i18n="del_mail">También puedes escribir directamente a <a href="mailto:joacoxx2340@gmail.com">joacoxx2340@gmail.com</a> desde el correo asociado a tu cuenta.</p>
+    </section>
+  </main>
+
+  <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="pageInfoTitle">
+      <button type="button" class="lightbox-close tooltip-bottom" onclick="closePageInfoModal()" aria-label="Cerrar" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
+      <div class="info-modal-icon" aria-hidden="true"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
+      <div class="info-modal-title" id="pageInfoTitle" data-i18n="help_del_title">Cómo eliminar tu cuenta</div>
+      <p class="help-intro" data-i18n="help_del_intro">Puedes eliminar tu cuenta y todos tus datos de Notely de tres formas. Elige la que te resulte más fácil:</p>
+
+      <div class="help-option">
+        <span class="help-option-num" aria-hidden="true">1</span>
+        <div>
+          <h3 data-i18n="help_del_o1_t">1. Borrado directo desde esta página (inmediato)</h3>
+          <p data-i18n="help_del_o1_d">Escribe tu correo y contraseña, marca la casilla de confirmación y pulsa Eliminar mi cuenta ahora. Verificamos tu identidad y borramos la cuenta y todos sus datos al instante.</p>
+        </div>
+      </div>
+
+      <div class="help-option">
+        <span class="help-option-num" aria-hidden="true">2</span>
+        <div>
+          <h3 data-i18n="help_del_o2_t">2. Desde la app</h3>
+          <p data-i18n="help_del_o2_d">Abre Notely y toca tu foto de perfil. Entra en las opciones de cuenta, pulsa Eliminar cuenta, escribe tu contraseña y confirma. La cuenta y tus datos se eliminan al instante.</p>
+        </div>
+      </div>
+
+      <div class="help-option">
+        <span class="help-option-num" aria-hidden="true">3</span>
+        <div>
+          <h3 data-i18n="help_del_o3_t">3. Solicitud por correo</h3>
+          <p data-i18n="help_del_o3_d">Completa el formulario con tu nombre de usuario, ID cifrado y motivo. Se abrirá tu correo con la solicitud lista para enviar al soporte. Te responderemos en un máximo de 7 días hábiles.</p>
+        </div>
+      </div>
+
+      <p class="help-note" data-i18n="help_del_note">Se eliminan de forma permanente: cuenta, notas, historias, comentarios, likes, perfil, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</p>
+      <p class="help-note" data-i18n="help_del_time">Si no recibes respuesta, revisa la carpeta de spam o vuelve a escribirnos con el mismo correo.</p>
+
+      <div class="help-actions">
+        <button type="button" class="btn-primary" onclick="goToDeleteForm()"><span data-icon="arrow-right"></span><span data-i18n="help_del_go">Ir al borrado directo</span></button>
+        <a href="mailto:joacoxx2340@gmail.com?subject=Eliminaci%C3%B3n%20de%20cuenta%20Notely" class="btn-outline"><span data-icon="mail"></span><span data-i18n="help_del_contact">Escribir a soporte</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoOverlay" class="lightbox-overlay" onclick="handleVideoBackdropClick(event)">
+    <div class="lightbox-box video-modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="lightbox-close" onclick="closeVideoModal()" aria-label="Cerrar video"><span data-icon="x"></span></button>
+      <div class="video-chapters" id="videoChaptersBar">
+        <button type="button" class="chapter-btn active" onclick="selectVideoChapter(0)" data-i18n="vid_tab_0">1. Registrarse</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(1)" data-i18n="vid_tab_1">2. Iniciar sesión</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(2)" data-i18n="vid_tab_2">3. Contraseña</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(3)" data-i18n="vid_tab_3">4. Escribir nota</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(4)" data-i18n="vid_tab_4">5. Ver publicaciones</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(5)" data-i18n="vid_tab_5">6. Perfil</button>
+        <button type="button" class="chapter-btn" onclick="selectVideoChapter(6)" data-i18n="vid_tab_6">7. Ranking</button>
+      </div>
+      <div class="video-stage">
+        <video id="demoVideoPlayer" controls playsinline preload="none"><source id="demoVideoSource" type="video/mp4"></video>
+        <div class="video-notice">
+          <span class="video-notice-icon" data-icon="play" aria-hidden="true"></span>
+          <strong>Próximamente</strong>
+          <p>Estamos grabando los tutoriales paso a paso. Muy pronto podrás verlos aquí.</p>
+        </div>
+      </div>
+      <p class="lightbox-caption" id="videoChapterTitle">1. Registrarse en Notely</p>
+      <p class="video-desc-text" id="videoChapterDesc">Cómo crear tu cuenta nueva paso a paso con correo y contraseña.</p>
+      <div class="video-nav-bar">
+        <button type="button" class="zoom-btn" id="prevVideoBtn" onclick="stepVideoChapter(-1)"><span data-icon="arrow-left"></span><span data-i18n="vid_prev">Anterior</span></button>
+        <span class="video-counter" id="videoCounterLabel">1 / 7</span>
+        <button type="button" class="zoom-btn" id="nextVideoBtn" onclick="stepVideoChapter(1)"><span data-i18n="vid_next">Siguiente</span><span data-icon="arrow-right"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-help" onclick="openPageInfoModal()"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html"><span class="nav-icon" data-icon="guide" aria-hidden="true"></span><span data-i18n="nav_how_short">Cómo funciona</span></a>
+    <a href="creador.html"><span class="nav-icon" data-icon="user" aria-hidden="true"></span><span data-i18n="nav_creator_short">Creador</span></a>
+    <a href="soporte.html"><span class="nav-icon" data-icon="help" aria-hidden="true"></span><span data-i18n="nav_support_short">Soporte</span></a>
+    <a href="privacidad.html"><span class="nav-icon" data-icon="lock" aria-hidden="true"></span><span data-i18n="nav_privacy_short">Privacidad</span></a>
+    <a href="eliminar-cuenta.html" class="active" aria-current="page"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span data-i18n="nav_delete_short">Cuenta</span></a>
+  </nav>
+
+  <footer>
+    <p>&copy; 2026 <strong>Notely</strong> • Jhonnatan Ceron Amariles</p>
+    <p class="footer-rights" data-i18n="footer_rights">Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
+      <a href="eliminar-cuenta.html" data-i18n="footer_delete">Eliminar cuenta</a>
+      <a href="soporte.html" data-i18n="footer_contact">Soporte</a>
+    </div>
+  </footer>
+
+  <script src="assets/notely.js"></script>
+</body>
+</html>

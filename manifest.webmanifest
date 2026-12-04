@@ -1,0 +1,19 @@
+{
+  "name": "Notely — Notas, Historias y Comunidad",
+  "short_name": "Notely",
+  "description": "Escribe notas privadas, publica tus historias, completa misiones y personaliza tu perfil con insignias, marcos y estilos VIP/SVIP.",
+  "lang": "es",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5FF",
+  "theme_color": "#6654E8",
+  "icons": [
+    {
+      "src": "img/icono_badge.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
