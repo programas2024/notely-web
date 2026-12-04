@@ -159,9 +159,9 @@
       <p class="delete-confirm-warn" id="deleteConfirmWarn" data-i18n="del_modal_warn">Se borrarán permanentemente tu cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.</p>
       <p class="delete-confirm-lock" id="deleteConfirmLockNote" data-i18n="del_modal_lock_note">Por seguridad, la página queda bloqueada mientras confirmas. Nada se borra hasta que completes el deslizador.</p>
 
-      <div class="delete-verify" id="deleteVerifyState">
+      <div class="delete-verify" id="deleteVerifyState" role="status" aria-live="polite">
         <span class="delete-spinner" aria-hidden="true"></span>
-        <span data-i18n="del_modal_verifying">Verificando tu cuenta…</span>
+        <span id="deleteVerifyText" data-i18n="del_modal_checking">Comprobando datos…</span>
       </div>
 
       <div class="delete-slide" id="deleteSlideWrap" hidden>

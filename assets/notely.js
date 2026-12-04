@@ -329,7 +329,7 @@ const sharedTranslations = {
     direct_btn: 'Eliminar mi cuenta ahora',
     direct_loading: 'Eliminando tu cuenta...',
     direct_success: 'Tu cuenta y todos tus datos fueron eliminados. Ya puedes cerrar esta página.',
-    direct_err_credentials: 'El correo o la contraseña no son correctos. Revisa los datos e inténtalo de nuevo.',
+    direct_err_credentials: 'Correo o contraseña incorrectos. Por favor, revisa tus credenciales e inténtalo de nuevo.',
     direct_err_confirm: 'Tu correo aún no está confirmado. Revisa tu bandeja de entrada o usa la solicitud por correo.',
     direct_err_exclusive: 'La cuenta exclusiva no se puede eliminar. Escríbenos a joacoxx2340@gmail.com.',
     direct_err_network: 'No pudimos conectar con el servidor. Revisa tu conexión o usa la solicitud por correo.',
@@ -339,6 +339,8 @@ const sharedTranslations = {
     del_modal_notfound_title: 'No pudimos verificar la cuenta',
     del_modal_account: 'Cuenta verificada:',
     del_modal_verifying: 'Verificando tu cuenta…',
+    del_modal_checking: 'Comprobando datos…',
+    del_modal_verifying_data: 'Verificando tus datos…',
     del_modal_warn: 'Se borrarán permanentemente tu cuenta, notas, historias, comentarios, progreso, insignias y oro virtual. Esta acción no se puede deshacer.',
     del_modal_lock_note: 'Por seguridad, la página queda bloqueada mientras confirmas. Nada se borra hasta que completes el deslizador.',
     del_slide_lbl: 'Desliza el control hasta el final para confirmar',
@@ -520,7 +522,7 @@ const sharedTranslations = {
     direct_btn: 'Delete my account now',
     direct_loading: 'Deleting your account...',
     direct_success: 'Your account and all your data were deleted. You can close this page now.',
-    direct_err_credentials: 'The email or password is incorrect. Check the details and try again.',
+    direct_err_credentials: 'Incorrect email or password. Please check your credentials and try again.',
     direct_err_confirm: 'Your email is not confirmed yet. Check your inbox or use the email request option.',
     direct_err_exclusive: 'The exclusive account cannot be deleted. Write to joacoxx2340@gmail.com.',
     direct_err_network: 'We could not connect to the server. Check your connection or use the email request option.',
@@ -530,6 +532,8 @@ const sharedTranslations = {
     del_modal_notfound_title: 'We could not verify the account',
     del_modal_account: 'Verified account:',
     del_modal_verifying: 'Verifying your account…',
+    del_modal_checking: 'Checking your details…',
+    del_modal_verifying_data: 'Verifying your details…',
     del_modal_warn: 'Your account, notes, stories, comments, progress, badges, and virtual gold will be permanently deleted. This action cannot be undone.',
     del_modal_lock_note: 'For your safety, the page is locked while you confirm. Nothing is deleted until you complete the slider.',
     del_slide_lbl: 'Slide the control all the way to confirm',
@@ -988,6 +992,17 @@ function setDeleteHandleIcon(name) {
   slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 }
 
+function setDeleteConfirmIcon(name, state) {
+  const box = document.querySelector('.delete-confirm-icon');
+  if (!box) return;
+  box.classList.remove('is-success', 'is-error');
+  if (state) box.classList.add('is-' + state);
+  const slot = box.querySelector('[data-icon]');
+  if (!slot || !ICONS[name]) return;
+  slot.setAttribute('data-icon', name);
+  slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+}
+
 function resetDeleteSlide() {
   const track = document.getElementById('deleteSlideTrack');
   const handle = document.getElementById('deleteSlideHandle');
@@ -1042,18 +1057,23 @@ function openDeleteConfirmModal(email) {
   const account = document.getElementById('deleteConfirmAccount');
   const accountText = document.getElementById('deleteConfirmAccountText');
   const verify = document.getElementById('deleteVerifyState');
+  const verifyText = document.getElementById('deleteVerifyText');
   const slide = document.getElementById('deleteSlideWrap');
   const finalBtn = document.getElementById('deleteFinalBtn');
   const cancelBtn = document.getElementById('deleteCancelBtn');
   const handle = document.getElementById('deleteSlideHandle');
   const lockNote = document.getElementById('deleteConfirmLockNote');
+  const warn = document.getElementById('deleteConfirmWarn');
 
   if (title) title.textContent = t.del_modal_title;
   if (account) account.hidden = true;
   if (accountText) accountText.textContent = '';
   if (verify) verify.hidden = false;
+  if (verifyText) verifyText.textContent = t.del_modal_checking;
   if (slide) slide.hidden = true;
+  if (warn) warn.hidden = false;
   if (lockNote) lockNote.hidden = false;
+  setDeleteConfirmIcon('alert-triangle', '');
   if (finalBtn) {
     finalBtn.hidden = true;
     finalBtn.disabled = true;
@@ -1092,12 +1112,27 @@ function cancelDeleteConfirmation() {
 async function verifyDeleteAccount(email, password) {
   const t = deleteTexts();
   const verify = document.getElementById('deleteVerifyState');
+  const verifyText = document.getElementById('deleteVerifyText');
   const slide = document.getElementById('deleteSlideWrap');
   const finalBtn = document.getElementById('deleteFinalBtn');
   const account = document.getElementById('deleteConfirmAccount');
   const accountText = document.getElementById('deleteConfirmAccountText');
   const title = document.getElementById('deleteConfirmTitle');
   const handle = document.getElementById('deleteSlideHandle');
+  const startedAt = Date.now();
+
+  if (verifyText) verifyText.textContent = t.del_modal_checking;
+  const stageTimer = setTimeout(() => {
+    if (verifyText) verifyText.textContent = t.del_modal_verifying_data;
+  }, 350);
+
+  /* Deja ver las dos etapas aunque la respuesta llegue muy rápido. */
+  const waitForStage = async () => {
+    const elapsed = Date.now() - startedAt;
+    if (elapsed < 750) {
+      await new Promise(resolve => setTimeout(resolve, 750 - elapsed));
+    }
+  };
 
   deleteAuthAbort = new AbortController();
   const { signal } = deleteAuthAbort;
@@ -1119,6 +1154,7 @@ async function verifyDeleteAccount(email, password) {
       throw new Error('credentials');
     }
 
+    await waitForStage();
     deleteAccessToken = authData.access_token;
     deleteVerifiedEmail = (authData.user && authData.user.email ? authData.user.email : email).trim();
 
@@ -1132,9 +1168,11 @@ async function verifyDeleteAccount(email, password) {
       finalBtn.hidden = false;
       finalBtn.disabled = true;
     }
+    setDeleteConfirmIcon('check', 'success');
     setDeleteModalStatus('', '');
   } catch (error) {
     if (error.name === 'AbortError') return;
+    await waitForStage();
     const isNetwork = error instanceof TypeError;
     const known = {
       credentials: t.direct_err_credentials,
@@ -1146,9 +1184,13 @@ async function verifyDeleteAccount(email, password) {
     if (finalBtn) finalBtn.hidden = true;
     const lockNote = document.getElementById('deleteConfirmLockNote');
     if (lockNote) lockNote.hidden = true;
+    const warn = document.getElementById('deleteConfirmWarn');
+    if (warn) warn.hidden = true;
+    setDeleteConfirmIcon('x', 'error');
     setDeleteCancelLabel(true);
     setDeleteModalStatus('error', isNetwork ? t.direct_err_network : (known[error.message] || t.direct_err_credentials));
   } finally {
+    clearTimeout(stageTimer);
     deleteAuthAbort = null;
   }
 }

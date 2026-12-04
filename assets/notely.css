@@ -1416,6 +1416,16 @@ body.scroll-locked {
   height: 28px;
 }
 
+.delete-confirm-icon.is-success {
+  color: var(--mint-deep);
+  background: var(--mint-soft);
+}
+
+.delete-confirm-icon.is-error {
+  color: var(--coral);
+  background: rgba(255, 111, 115, 0.14);
+}
+
 .delete-confirm-title {
   display: block;
   margin: 0;
