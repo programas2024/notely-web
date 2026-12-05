@@ -80,7 +80,9 @@ function applyTooltips() {
     ? ['Cómo eliminar tu cuenta paso a paso', 'How to delete your account step by step']
     : page === 'soporte'
       ? ['Cómo reportar un problema paso a paso', 'How to report a problem step by step']
-      : ['Ayuda para usar esta página', 'Help using this page'];
+      : page === 'privacidad'
+        ? ['Qué cubre la página de privacidad', 'What the privacy page covers']
+        : ['Ayuda para usar esta página', 'Help using this page'];
 
   setTip(document.getElementById('hamburgerBtn'), 'Abrir el menú de navegación', 'Open the navigation menu');
   setTip(document.getElementById('btn-es'), 'Cambiar el sitio a español', 'Switch the site to Spanish');
@@ -317,6 +319,14 @@ const sharedTranslations = {
     priv_li10: '<strong>Menores de edad:</strong> Notely no está dirigida a menores de 13 años. Si detectamos una cuenta de un menor, podemos suspenderla y eliminar sus datos.',
     priv_li11: '<strong>Cambios:</strong> Si modificamos esta política, actualizaremos la fecha de la parte superior y avisaremos dentro de la app cuando el cambio sea importante.',
     priv_li12: '<strong>Contacto de privacidad:</strong> Para cualquier duda escribe a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
+    priv_help_title: 'Privacidad y tus datos',
+    priv_help_intro: 'Esta es la página de Privacidad de Notely. Aquí explicamos qué datos usamos y cómo los protegemos:',
+    priv_help_li1: '<strong>Datos de la cuenta:</strong> tu correo y una contraseña cifrada, gestionados por Supabase Auth.',
+    priv_help_li2: '<strong>Tu contenido:</strong> notas privadas, historias, comentarios, likes y perfil.',
+    priv_help_li3: '<strong>Tus derechos:</strong> puedes acceder, corregir o eliminar tu información cuando quieras.',
+    priv_help_li4: '<strong>Eliminar tu cuenta:</strong> hazlo desde la página Cuenta con verificación y confirmación.',
+    priv_help_go: 'Leer la política completa',
+    priv_help_account: 'Gestionar mi cuenta',
     del_title: 'Eliminar mi cuenta',
     del_intro: 'Desde esta página puedes eliminar tu cuenta de <strong>Notely</strong> y todos tus datos. Elige la opción que prefieras: borrado directo ahora mismo o solicitud por correo.',
     direct_title: 'Borrado directo (inmediato)',
@@ -517,6 +527,14 @@ const sharedTranslations = {
     priv_li10: '<strong>Minors:</strong> Notely is not directed to children under 13. If we detect a minor’s account, we may suspend it and delete its data.',
     priv_li11: '<strong>Changes:</strong> If we modify this policy, we will update the date above and notify you in the app when the change is important.',
     priv_li12: '<strong>Privacy contact:</strong> For any questions, write to <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Privacidad%20Notely" target="_blank" rel="noopener">joacoxx2340@gmail.com</a>.',
+    priv_help_title: 'Privacy & your data',
+    priv_help_intro: 'This is the Notely Privacy page. Here we explain what data we use and how we protect it:',
+    priv_help_li1: '<strong>Account data:</strong> your email and an encrypted password, managed by Supabase Auth.',
+    priv_help_li2: '<strong>Your content:</strong> private notes, stories, comments, likes, and profile.',
+    priv_help_li3: '<strong>Your rights:</strong> you can access, correct, or delete your information at any time.',
+    priv_help_li4: '<strong>Delete your account:</strong> do it from the Account page with verification and confirmation.',
+    priv_help_go: 'Read the full policy',
+    priv_help_account: 'Manage my account',
     del_title: 'Delete my account',
     del_intro: 'From this page you can delete your <strong>Notely</strong> account and all your data. Choose the option you prefer: direct deletion right now or an email request.',
     direct_title: 'Direct deletion (immediate)',

@@ -93,7 +93,7 @@
   </header>
 
   <main>
-    <section>
+    <section id="politica">
       <h2 data-i18n="priv_title">Política de Privacidad y Moderación</h2>
       <p><strong data-i18n="priv_update">Última actualización: Diciembre de 2026</strong></p>
       <p data-i18n="priv_p1">Esta Política de Privacidad explica cómo <strong>Notely</strong> (desarrollada por <strong>Jhonnatan Ceron Amariles</strong>) protege y gestiona la información de sus usuarios.</p>
@@ -115,14 +115,20 @@
   </main>
 
   <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
-    <div class="lightbox-box" role="dialog" aria-modal="true">
-      <button type="button" class="lightbox-close" onclick="closePageInfoModal()" aria-label="Cerrar"><span data-icon="x"></span></button>
-      <div class="info-modal-icon"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
-      <div class="info-modal-title" data-i18n="modal_page_title">¿Qué hace esta página?</div>
-      <p style="text-align: center;" data-i18n="modal_page_sub">Esta es la página oficial de <strong>Notely</strong>:</p>
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="pageInfoTitle">
+      <button type="button" class="lightbox-close tooltip-bottom" onclick="closePageInfoModal()" aria-label="Cerrar" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
+      <div class="info-modal-icon" aria-hidden="true"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
+      <div class="info-modal-title" id="pageInfoTitle" data-i18n="priv_help_title">Privacidad y tus datos</div>
+      <p class="help-intro" data-i18n="priv_help_intro">Esta es la página de Privacidad de Notely. Aquí explicamos qué datos usamos y cómo los protegemos:</p>
+      <ul class="info-modal-list">
+        <li data-i18n="priv_help_li1"><strong>Datos de la cuenta:</strong> tu correo y una contraseña cifrada, gestionados por Supabase Auth.</li>
+        <li data-i18n="priv_help_li2"><strong>Tu contenido:</strong> notas privadas, historias, comentarios, likes y perfil.</li>
+        <li data-i18n="priv_help_li3"><strong>Tus derechos:</strong> puedes acceder, corregir o eliminar tu información cuando quieras.</li>
+        <li data-i18n="priv_help_li4"><strong>Eliminar tu cuenta:</strong> hazlo desde la página Cuenta con verificación y confirmación.</li>
+      </ul>
       <div class="help-actions">
-        <a href="soporte.html" class="btn-primary"><span data-icon="help"></span><span data-i18n="modal_page_support">Ir a Soporte</span></a>
-        <button type="button" class="zoom-btn" onclick="closePageInfoModal()" data-i18n="modal_page_ok">Entendido</button>
+        <button type="button" class="btn-primary" onclick="closePageInfoModal(); scrollToSection('politica')" data-tooltip="Bajar a la política completa"><span data-icon="arrow-right"></span><span data-i18n="priv_help_go">Leer la política completa</span></button>
+        <a href="eliminar-cuenta.html" class="btn-outline" data-tooltip="Gestionar o eliminar tu cuenta"><span data-icon="settings"></span><span data-i18n="priv_help_account">Gestionar mi cuenta</span></a>
       </div>
     </div>
   </div>
