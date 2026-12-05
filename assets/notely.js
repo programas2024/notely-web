@@ -14,6 +14,9 @@ const SUPABASE_KEY = 'sb_publishable_rGbAp3YBcb33d8Kt3W__pg_uYrb0sxj';
 const ICONS = {
   play: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8Z"/>',
   phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  'hard-drive': '<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01"/><path d="M10 16h.01"/>',
   grid: '<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -82,7 +85,9 @@ function applyTooltips() {
       ? ['Cómo reportar un problema paso a paso', 'How to report a problem step by step']
       : page === 'privacidad'
         ? ['Qué cubre la página de privacidad', 'What the privacy page covers']
-        : ['Ayuda para usar esta página', 'Help using this page'];
+        : page === 'app'
+          ? ['Cómo descargar e instalar la app', 'How to download and install the app']
+          : ['Ayuda para usar esta página', 'Help using this page'];
 
   setTip(document.getElementById('hamburgerBtn'), 'Abrir el menú de navegación', 'Open the navigation menu');
   setTip(document.getElementById('btn-es'), 'Cambiar el sitio a español', 'Switch the site to Spanish');
@@ -262,6 +267,55 @@ const sharedTranslations = {
     video_soon_desc: 'Estamos grabando los tutoriales paso a paso. Muy pronto podrás verlos aquí.',
     nav_home: 'Inicio', nav_how: 'Cómo funciona', nav_creator: 'Creador', nav_support: 'Soporte', nav_privacy: 'Privacidad', nav_delete: 'Cuenta',
     nav_how_short: 'Guía', nav_creator_short: 'Creador', nav_support_short: 'Soporte', nav_privacy_short: 'Privacidad', nav_delete_short: 'Cuenta',
+    nav_app: 'App',
+    app_hero_pill: 'App oficial • Android • iOS próximamente',
+    app_hero_sub: 'Descarga Notely en tu Android y lleva tus notas, historias y misiones a todas partes. La versión para iPhone llegará pronto.',
+    app_download_cta: 'Descargar para Android',
+    app_version_word: 'Versión',
+    app_card_sub: 'Notas privadas, historias y comunidad en tu teléfono.',
+    app_android: 'Android',
+    app_android_meta: 'APK · Android 7.0 o superior',
+    app_download: 'Descargar',
+    app_ios: 'iOS',
+    app_ios_meta: 'iPhone y iPad',
+    app_soon: 'Próximamente',
+    app_note_ready: 'Descarga directa desde GitHub. También puedes ver todas las versiones publicadas.',
+    app_release_date: 'Publicada',
+    app_size: 'Tamaño',
+    app_requirements: 'Requisitos',
+    app_requirements_value: 'Android 7.0 o superior',
+    app_ios_note: 'La versión para iPhone está en desarrollo. Te avisaremos cuando esté disponible.',
+    app_all_releases: 'Ver todas las versiones',
+    app_what_title: 'Qué incluye Notely',
+    app_what_1_t: 'Notas privadas', app_what_1_d: 'Escribe y organiza tus notas con privacidad y sincronización.',
+    app_what_2_t: 'Historias y comunidad', app_what_2_d: 'Publica cuentos, lee a otros autores, comenta y da me gusta.',
+    app_what_3_t: 'Misiones diarias', app_what_3_d: 'Completa retos, gana oro y sube de nivel todos los días.',
+    app_what_4_t: 'Personalización', app_what_4_d: 'Insignias, marcos, auras y estilos VIP/SVIP para tu perfil.',
+    app_install_title: 'Cómo instalar en Android',
+    app_install_1: 'Pulsa <strong>Descargar</strong> y espera a que termine el APK.',
+    app_install_2: 'Abre el archivo. Si Android lo pide, permite instalar apps de esta fuente.',
+    app_install_3: 'Pulsa <strong>Instalar</strong> y espera unos segundos.',
+    app_install_4: 'Abre Notely, crea tu cuenta y empieza a escribir.',
+    app_verify_title: 'Verifica tu descarga',
+    app_verify_note: 'Compara la huella SHA-256 del archivo con la de abajo. Si no coincide, no lo instales.',
+    app_verify_file: 'APK — SHA-256',
+    app_copy: 'Copiar',
+    app_copied: '¡Copiado!',
+    app_copy_failed: 'No se pudo copiar',
+    app_verify_signer: 'Firma del desarrollador — SHA-256',
+    app_verify_help: 'La huella cambia con cada versión. Consulta el release correspondiente si descargas otra versión.',
+    app_support_title: '¿Problemas para instalar?',
+    app_support_text: 'Escríbenos y te ayudamos con la instalación o con tu cuenta.',
+    app_support_btn: 'Contactar soporte',
+    app_help_title: 'Descargar e instalar Notely',
+    app_help_intro: 'Esta página tiene la versión oficial de la app para Android:',
+    app_help_li1: '<strong>Android:</strong> descarga el APK firmado y verifica su huella SHA-256.',
+    app_help_li2: '<strong>iOS:</strong> la versión para iPhone está en desarrollo.',
+    app_help_li3: '<strong>Instalación:</strong> permite instalar apps de esta fuente si Android lo pide.',
+    app_help_li4: '<strong>Problemas:</strong> escríbenos y te ayudamos con la instalación.',
+    app_help_go: 'Ir a la descarga',
+    hub_app_t: 'App para Android',
+    hub_app_d: 'Descarga la versión oficial de Notely, revisa la versión y verifica el archivo.',
     about_title: '¿Qué es Notely?',
     about_badge: '100% Gratuita • Recompensas virtuales • Comunidad moderada',
     about_p1: '<strong>Notely</strong> reúne un espacio personal para guardar tus notas con estilo y una comunidad creativa para leer y publicar cuentos, fantasía, miedo, novelas y comunicados.',
@@ -470,6 +524,55 @@ const sharedTranslations = {
     video_soon_desc: 'We are recording the step-by-step tutorials. You will be able to watch them here very soon.',
     nav_home: 'Home', nav_how: 'How it works', nav_creator: 'Creator', nav_support: 'Support', nav_privacy: 'Privacy', nav_delete: 'Account',
     nav_how_short: 'Guide', nav_creator_short: 'Creator', nav_support_short: 'Support', nav_privacy_short: 'Privacy', nav_delete_short: 'Account',
+    nav_app: 'App',
+    app_hero_pill: 'Official app • Android • iOS coming soon',
+    app_hero_sub: 'Download Notely on Android and take your notes, stories, and missions everywhere. The iPhone version is coming soon.',
+    app_download_cta: 'Download for Android',
+    app_version_word: 'Version',
+    app_card_sub: 'Private notes, stories, and community on your phone.',
+    app_android: 'Android',
+    app_android_meta: 'APK · Android 7.0 or later',
+    app_download: 'Download',
+    app_ios: 'iOS',
+    app_ios_meta: 'iPhone and iPad',
+    app_soon: 'Coming soon',
+    app_note_ready: 'Direct download from GitHub. You can also browse every published version.',
+    app_release_date: 'Published',
+    app_size: 'Size',
+    app_requirements: 'Requirements',
+    app_requirements_value: 'Android 7.0 or later',
+    app_ios_note: 'The iPhone version is in development. We will let you know when it is available.',
+    app_all_releases: 'View all versions',
+    app_what_title: 'What Notely includes',
+    app_what_1_t: 'Private notes', app_what_1_d: 'Write and organize your notes with privacy and sync.',
+    app_what_2_t: 'Stories and community', app_what_2_d: 'Publish stories, read other authors, comment, and like.',
+    app_what_3_t: 'Daily missions', app_what_3_d: 'Complete challenges, earn gold, and level up every day.',
+    app_what_4_t: 'Customization', app_what_4_d: 'Badges, frames, auras, and VIP/SVIP styles for your profile.',
+    app_install_title: 'How to install on Android',
+    app_install_1: 'Tap <strong>Download</strong> and wait for the APK to finish.',
+    app_install_2: 'Open the file. If Android asks, allow installing apps from this source.',
+    app_install_3: 'Tap <strong>Install</strong> and wait a few seconds.',
+    app_install_4: 'Open Notely, create your account, and start writing.',
+    app_verify_title: 'Verify your download',
+    app_verify_note: 'Compare the file SHA-256 fingerprint with the one below. If it does not match, do not install it.',
+    app_verify_file: 'APK — SHA-256',
+    app_copy: 'Copy',
+    app_copied: 'Copied!',
+    app_copy_failed: 'Could not copy',
+    app_verify_signer: 'Developer signature — SHA-256',
+    app_verify_help: 'The fingerprint changes with each version. Check the matching release if you download another version.',
+    app_support_title: 'Trouble installing?',
+    app_support_text: 'Write to us and we will help you with the installation or your account.',
+    app_support_btn: 'Contact support',
+    app_help_title: 'Download and install Notely',
+    app_help_intro: 'This page has the official Android version of the app:',
+    app_help_li1: '<strong>Android:</strong> download the signed APK and verify its SHA-256 fingerprint.',
+    app_help_li2: '<strong>iOS:</strong> the iPhone version is in development.',
+    app_help_li3: '<strong>Installation:</strong> allow installing apps from this source if Android asks.',
+    app_help_li4: '<strong>Problems:</strong> write to us and we will help you install it.',
+    app_help_go: 'Go to download',
+    hub_app_t: 'Android app',
+    hub_app_d: 'Download the official Notely build, check the version, and verify the file.',
     about_title: 'What is Notely?',
     about_badge: '100% Free • Virtual rewards • Moderated community',
     about_p1: '<strong>Notely</strong> brings together a personal space to keep styled notes and a creative community to read and publish short stories, fantasy, horror, novels, and announcements.',
@@ -1535,3 +1638,62 @@ applyTooltips();
 setLanguage(currentLang);
 hydrateIcons();
 document.documentElement.style.setProperty('--font-scale', currentFontScale);
+
+/* --------------------------------------------------------------------------
+   Página App: versión, tamaño y enlace de descarga desde GitHub Releases
+   -------------------------------------------------------------------------- */
+async function initAppPage() {
+  const versionEl = document.getElementById('appVersion');
+  if (!versionEl) return;
+  const repo = 'programas2024/notely-web';
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const apk = (data.assets || []).find(a => /\.apk$/i.test(a.name));
+    const tag = (data.tag_name || '').replace(/^v/i, '');
+    if (tag) versionEl.textContent = tag;
+    if (!apk) return;
+
+    const link = document.getElementById('appAndroidLink');
+    if (link) link.href = apk.browser_download_url;
+
+    const size = document.getElementById('appSize');
+    if (size) size.textContent = `${(apk.size / (1024 * 1024)).toFixed(1)} MB`;
+
+    const date = document.getElementById('appReleaseDate');
+    if (date && data.published_at) {
+      date.textContent = new Date(data.published_at).toLocaleDateString(
+        currentLang === 'en' ? 'en-US' : 'es-CO',
+        { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }
+      );
+    }
+
+    const sha = document.getElementById('appSha');
+    if (sha && apk.digest) sha.textContent = apk.digest.replace(/^sha256:/i, '');
+  } catch (err) {
+    /* Sin conexión o límite de la API: se mantiene la información estática. */
+  }
+}
+
+function copyAppSha(btn) {
+  const code = document.getElementById('appSha');
+  if (!code) return;
+  const text = code.textContent.trim();
+  const t = sharedTranslations[currentLang] || sharedTranslations.es;
+  const finish = (ok) => {
+    if (!btn) return;
+    const original = btn.textContent;
+    btn.textContent = ok ? (t.app_copied || 'Copiado') : (t.app_copy_failed || 'Error');
+    setTimeout(() => { btn.textContent = original; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => finish(false));
+  } else {
+    finish(false);
+  }
+}
+
+initAppPage();

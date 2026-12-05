@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://lhujwrpjdhoytlucokja.supabase.co https://api.github.com; manifest-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; }</script>
+  <title>Descargar Notely — App oficial para Android</title>
+  <meta name="description" content="Descarga la versión oficial de Notely para Android. Notas privadas, historias, misiones diarias e insignias. La versión para iOS llegará próximamente.">
+  <meta name="theme-color" content="#6654E8">
+  <link rel="icon" type="image/png" href="img/icono_badge.png">
+  <link rel="apple-touch-icon" href="img/icono_badge.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Descargar Notely — App oficial">
+  <meta property="og:description" content="Descarga Notely para Android. iOS próximamente.">
+  <meta property="og:image" content="https://programas2024.github.io/notely-web/img/icono_badge.png">
+  <meta property="og:url" content="https://programas2024.github.io/notely-web/app.html">
+  <meta property="og:site_name" content="Notely">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://programas2024.github.io/notely-web/img/icono_badge.png">
+  <link rel="canonical" href="https://programas2024.github.io/notely-web/app.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/notely.css">
+</head>
+<body data-page="app">
+  <div class="top-bar">
+    <div class="top-left-group">
+      <button type="button" class="hamburger-btn tooltip-bottom" id="hamburgerBtn" onclick="openDrawer()" aria-expanded="false" aria-controls="sideDrawer" data-tooltip="Abrir menú"><span data-icon="menu"></span></button>
+      <div class="top-controls">
+        <div class="lang-buttons">
+          <span><span data-icon="globe"></span>Idioma / Language:</span>
+          <button type="button" class="lang-btn active tooltip-bottom" id="btn-es" onclick="setLanguage('es')" data-tooltip="Cambiar a Español">Español</button>
+          <button type="button" class="lang-btn tooltip-bottom" id="btn-en" onclick="setLanguage('en')" data-tooltip="Switch to English">English</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span><span data-icon="type"></span>A:</span>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(-0.1)" data-tooltip="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="resetFontSize()" data-tooltip="Tamaño normal">A</button>
+          <button type="button" class="font-btn tooltip-bottom" onclick="changeFontSize(0.1)" data-tooltip="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Menú lateral">
+    <div class="drawer-top">
+      <div class="drawer-brand"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'"><span>Notely</span></div>
+      <button type="button" class="drawer-close tooltip-bottom" onclick="closeDrawer()" aria-label="Cerrar menú" data-tooltip="Cerrar menú"><span data-icon="x"></span></button>
+    </div>
+    <button type="button" class="drawer-video-btn" onclick="closeDrawer(); openVideoModal(0);"><span data-icon="play"></span><span data-i18n="btn_video">Ver Videos de cómo funciona</span></button>
+    <button type="button" class="drawer-help-btn" onclick="closeDrawer(); openPageInfoModal();"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+    <a href="index.html" onclick="closeDrawer()"><span data-icon="home"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html" onclick="closeDrawer()"><span data-icon="guide"></span><span data-i18n="nav_how">Cómo funciona</span></a>
+    <a href="app.html" class="active" onclick="closeDrawer()"><span data-icon="download"></span><span data-i18n="nav_app">App</span></a>
+    <a href="creador.html" onclick="closeDrawer()"><span data-icon="user"></span><span data-i18n="nav_creator">Creador</span></a>
+    <a href="soporte.html" onclick="closeDrawer()"><span data-icon="help"></span><span data-i18n="nav_support">Soporte</span></a>
+    <a href="privacidad.html" onclick="closeDrawer()"><span data-icon="lock"></span><span data-i18n="nav_privacy">Privacidad</span></a>
+    <a href="eliminar-cuenta.html" onclick="closeDrawer()"><span data-icon="settings"></span><span data-i18n="nav_delete">Cuenta</span></a>
+  </aside>
+
+  <header class="hero-main">
+    <div class="hero-inner">
+      <div class="hero-pill"><span data-icon="phone"></span><span data-i18n="app_hero_pill">App oficial • Android • iOS próximamente</span></div>
+      <div class="hero-logo-frame" aria-label="Logo oficial de Notely">
+        <img id="heroLogoImg" src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="hero-logo-fallback">N</span>
+      </div>
+      <h1 class="brand-display-title">Notely</h1>
+      <p class="hero-tagline" data-i18n="app_hero_sub">Descarga Notely en tu Android y lleva tus notas, historias y misiones a todas partes. La versión para iPhone llegará pronto.</p>
+      <div class="hero-highlights" aria-label="Características principales">
+        <span class="hl-item"><span data-icon="note"></span><span data-i18n="hl1">Notas privadas</span></span>
+        <span class="hl-item"><span data-icon="book"></span><span data-i18n="hl2">Historias</span></span>
+        <span class="hl-item"><span data-icon="target"></span><span data-i18n="hl3">Misiones diarias</span></span>
+        <span class="hl-item"><span data-icon="crown"></span><span data-i18n="hl4">VIP / SVIP</span></span>
+      </div>
+      <div class="hero-actions">
+        <a href="#descargar" class="btn-app-hero" data-tooltip="Ir a la descarga para Android"><span data-icon="download"></span><span data-i18n="app_download_cta">Descargar para Android</span></a>
+        <a href="como-funciona.html" class="btn-hero-secondary"><span data-icon="grid"></span><span data-i18n="btn_how_page">Ver Módulos y Capturas</span></a>
+      </div>
+      <nav class="desktop-nav">
+        <a href="index.html" data-i18n="nav_home">Inicio</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="app.html" class="nav-app active" aria-current="page" data-i18n="nav_app">App</a>
+        <a href="creador.html" data-i18n="nav_creator">Creador</a>
+        <a href="soporte.html" data-i18n="nav_support">Soporte</a>
+        <a href="privacidad.html" data-i18n="nav_privacy">Privacidad</a>
+        <a href="eliminar-cuenta.html" data-i18n="nav_delete">Cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="descargar">
+      <div class="app-download-card">
+        <div class="app-card-head">
+          <div class="app-icon"><img src="img/icono_badge.png" alt="Icono de Notely"></div>
+          <div>
+            <span class="app-version-badge"><span data-i18n="app_version_word">Versión</span> <span id="appVersion">1.0.0</span></span>
+            <h2>Notely</h2>
+            <p data-i18n="app_card_sub">Notas privadas, historias y comunidad en tu teléfono.</p>
+          </div>
+        </div>
+
+        <div class="app-platforms">
+          <a class="app-platform" id="appAndroidLink" href="https://github.com/programas2024/notely-web/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener" data-tooltip="Descargar el APK oficial para Android">
+            <span class="app-platform-icon" data-icon="download"></span>
+            <span>
+              <strong data-i18n="app_android">Android</strong>
+              <small id="appAndroidMeta" data-i18n="app_android_meta">APK · Android 7.0 o superior</small>
+            </span>
+            <span class="app-platform-cta" id="appAndroidCta" data-i18n="app_download">Descargar</span>
+          </a>
+          <div class="app-platform is-soon" aria-disabled="true">
+            <span class="app-platform-icon" data-icon="phone"></span>
+            <span>
+              <strong data-i18n="app_ios">iOS</strong>
+              <small data-i18n="app_ios_meta">iPhone y iPad</small>
+            </span>
+            <span class="app-platform-cta" data-i18n="app_soon">Próximamente</span>
+          </div>
+        </div>
+
+        <p class="app-note" id="appNote" data-i18n="app_note_ready">Descarga directa desde GitHub. También puedes ver todas las versiones publicadas.</p>
+
+        <div class="app-meta">
+          <span><span data-i18n="app_release_date">Publicada</span>: <strong id="appReleaseDate">5 dic 2026</strong></span>
+          <span><span data-i18n="app_size">Tamaño</span>: <strong id="appSize">64.6 MB</strong></span>
+          <span><span data-i18n="app_requirements">Requisitos</span>: <strong data-i18n="app_requirements_value">Android 7.0 o superior</strong></span>
+        </div>
+
+        <p class="app-note" data-i18n="app_ios_note">La versión para iPhone está en desarrollo. Te avisaremos cuando esté disponible.</p>
+        <p class="app-note"><a href="https://github.com/programas2024/notely-web/releases" target="_blank" rel="noopener" data-i18n="app_all_releases" data-tooltip="Abrir todas las versiones publicadas">Ver todas las versiones</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="app_what_title">Qué incluye Notely</h2>
+      <div class="app-feature-grid">
+        <div class="app-feature"><span class="app-feature-icon" data-icon="note"></span><h3 data-i18n="app_what_1_t">Notas privadas</h3><p data-i18n="app_what_1_d">Escribe y organiza tus notas con privacidad y sincronización.</p></div>
+        <div class="app-feature"><span class="app-feature-icon" data-icon="book"></span><h3 data-i18n="app_what_2_t">Historias y comunidad</h3><p data-i18n="app_what_2_d">Publica cuentos, lee a otros autores, comenta y da me gusta.</p></div>
+        <div class="app-feature"><span class="app-feature-icon" data-icon="target"></span><h3 data-i18n="app_what_3_t">Misiones diarias</h3><p data-i18n="app_what_3_d">Completa retos, gana oro y sube de nivel todos los días.</p></div>
+        <div class="app-feature"><span class="app-feature-icon" data-icon="crown"></span><h3 data-i18n="app_what_4_t">Personalización</h3><p data-i18n="app_what_4_d">Insignias, marcos, auras y estilos VIP/SVIP para tu perfil.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="app_install_title">Cómo instalar en Android</h2>
+      <ol class="app-steps">
+        <li data-i18n="app_install_1">Pulsa <strong>Descargar</strong> y espera a que termine el APK.</li>
+        <li data-i18n="app_install_2">Abre el archivo. Si Android lo pide, permite instalar apps de esta fuente.</li>
+        <li data-i18n="app_install_3">Pulsa <strong>Instalar</strong> y espera unos segundos.</li>
+        <li data-i18n="app_install_4">Abre Notely, crea tu cuenta y empieza a escribir.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 data-i18n="app_verify_title">Verifica tu descarga</h2>
+      <div class="app-verify">
+        <p data-i18n="app_verify_note">Compara la huella SHA-256 del archivo con la de abajo. Si no coincide, no lo instales.</p>
+        <p><strong id="appShaLabel" data-i18n="app_verify_file">APK — SHA-256</strong></p>
+        <code id="appSha">77cc9e97e99a15620debcfb970c35c1474727b1ffbba4de0196ed82f7dde3c10</code>
+        <button type="button" class="app-copy-btn" onclick="copyAppSha(this)" data-tooltip="Copiar la huella SHA-256"><span data-i18n="app_copy">Copiar</span></button>
+        <p><strong data-i18n="app_verify_signer">Firma del desarrollador — SHA-256</strong></p>
+        <code>317beb06eab0b1f6d1b576f500ea354e5e9c23c0c4c7e407ea231bcbbe2c0925</code>
+        <p data-i18n="app_verify_help">La huella cambia con cada versión. Consulta el release correspondiente si descargas otra versión.</p>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2 data-i18n="app_support_title">¿Problemas para instalar?</h2>
+      <p data-i18n="app_support_text">Escríbenos y te ayudamos con la instalación o con tu cuenta.</p>
+      <div class="cta-actions">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joacoxx2340%40gmail.com&amp;su=Soporte%20Notely%20-%20Instalaci%C3%B3n" target="_blank" rel="noopener" class="btn-primary" data-tooltip="Abrir Gmail con el mensaje ya redactado"><span data-icon="mail"></span><span data-i18n="app_support_btn">Contactar soporte</span></a>
+        <a href="soporte.html" class="btn-outline" data-tooltip="Abrir la página de Soporte"><span data-icon="help"></span><span data-i18n="footer_contact">Soporte</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="pageInfoOverlay" class="lightbox-overlay" onclick="handlePageInfoBackdropClick(event)">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="pageInfoTitle">
+      <button type="button" class="lightbox-close tooltip-bottom" onclick="closePageInfoModal()" aria-label="Cerrar" data-tooltip="Cerrar (Esc)"><span data-icon="x"></span></button>
+      <div class="info-modal-icon" aria-hidden="true"><img src="img/icono_badge.png" alt="Logo Notely" onerror="this.style.display='none'; this.parentElement.textContent='N';"></div>
+      <div class="info-modal-title" id="pageInfoTitle" data-i18n="app_help_title">Descargar e instalar Notely</div>
+      <p class="help-intro" data-i18n="app_help_intro">Esta página tiene la versión oficial de la app para Android:</p>
+      <ul class="info-modal-list">
+        <li data-i18n="app_help_li1"><strong>Android:</strong> descarga el APK firmado y verifica su huella SHA-256.</li>
+        <li data-i18n="app_help_li2"><strong>iOS:</strong> la versión para iPhone está en desarrollo.</li>
+        <li data-i18n="app_help_li3"><strong>Instalación:</strong> permite instalar apps de esta fuente si Android lo pide.</li>
+        <li data-i18n="app_help_li4"><strong>Problemas:</strong> escríbenos y te ayudamos con la instalación.</li>
+      </ul>
+      <div class="help-actions">
+        <button type="button" class="btn-primary" onclick="closePageInfoModal(); scrollToSection('descargar')" data-tooltip="Ir a la descarga"><span data-icon="download"></span><span data-i18n="app_help_go">Ir a la descarga</span></button>
+        <a href="soporte.html" class="btn-outline" data-tooltip="Abrir la página de Soporte"><span data-icon="help"></span><span data-i18n="footer_contact">Soporte</span></a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="floating-help" onclick="openPageInfoModal()" data-tooltip="Cómo descargar e instalar la app"><span data-icon="help"></span><span data-i18n="float_help">Ayuda / Help</span></button>
+
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="index.html"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span data-i18n="nav_home">Inicio</span></a>
+    <a href="como-funciona.html"><span class="nav-icon" data-icon="guide" aria-hidden="true"></span><span data-i18n="nav_how_short">Guía</span></a>
+    <a href="app.html" class="active" aria-current="page"><span class="nav-icon" data-icon="download" aria-hidden="true"></span><span data-i18n="nav_app">App</span></a>
+    <a href="soporte.html"><span class="nav-icon" data-icon="help" aria-hidden="true"></span><span data-i18n="nav_support_short">Soporte</span></a>
+    <a href="privacidad.html"><span class="nav-icon" data-icon="lock" aria-hidden="true"></span><span data-i18n="nav_privacy_short">Privacidad</span></a>
+    <a href="eliminar-cuenta.html"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span data-i18n="nav_delete_short">Cuenta</span></a>
+  </nav>
+
+  <footer>
+    <p>&copy; 2026 <strong>Notely</strong> • Jhonnatan Ceron Amariles</p>
+    <p class="footer-rights" data-i18n="footer_rights">Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="app.html" data-i18n="nav_app">App</a>
+      <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
+      <a href="eliminar-cuenta.html" data-i18n="footer_delete">Eliminar cuenta</a>
+      <a href="soporte.html" data-i18n="footer_contact">Soporte</a>
+    </div>
+  </footer>
+
+  <script src="assets/notely.js"></script>
+</body>
+</html>
