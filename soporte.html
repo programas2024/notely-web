@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://lhujwrpjdhoytlucokja.supabase.co; manifest-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; }</script>
   <title>Soporte — Notely</title>
   <meta name="description" content="Soporte oficial de Notely: reporta problemas de la app o de la página web, resuelve dudas y contacta al desarrollador.">
   <meta name="theme-color" content="#6654E8">
@@ -109,11 +112,11 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="supportName" data-i18n="support_name">Tu nombre o usuario en la app</label>
-            <input type="text" id="supportName" autocomplete="name" data-i18n-placeholder="support_ph_name" placeholder="Ej. EscritorNotely">
+            <input type="text" id="supportName" autocomplete="name" maxlength="80" data-i18n-placeholder="support_ph_name" placeholder="Ej. EscritorNotely">
           </div>
           <div class="form-group">
             <label for="supportEmail" data-i18n="support_email_lbl">Tu correo de contacto *</label>
-            <input type="email" id="supportEmail" autocomplete="email" required data-i18n-placeholder="support_ph_email" placeholder="tucorreo@ejemplo.com">
+            <input type="email" id="supportEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required data-i18n-placeholder="support_ph_email" placeholder="tucorreo@ejemplo.com">
           </div>
         </div>
 
@@ -132,13 +135,13 @@
         <div class="form-group">
           <label for="supportDescription" data-i18n="support_desc_lbl">Describe el problema *</label>
           <span class="hint" data-i18n="support_desc_hint">Incluye qué estabas haciendo, qué esperabas que pasara y qué mensaje de error viste.</span>
-          <textarea id="supportDescription" rows="4" required data-i18n-placeholder="support_ph_desc" placeholder="Cuéntanos qué pasó y qué mensaje de error viste..."></textarea>
+          <textarea id="supportDescription" rows="4" maxlength="4000" required data-i18n-placeholder="support_ph_desc" placeholder="Cuéntanos qué pasó y qué mensaje de error viste..."></textarea>
         </div>
 
         <div class="form-group">
           <label for="supportSteps" data-i18n="support_steps_lbl">Pasos para reproducirlo (opcional)</label>
           <span class="hint" data-i18n="support_steps_hint">Si puedes, indica los pasos exactos para que podamos reproducir el problema.</span>
-          <textarea id="supportSteps" rows="3" data-i18n-placeholder="support_ph_steps" placeholder="1. Abrí la app... 2. Toqué Perfil... 3. Vi el error..."></textarea>
+          <textarea id="supportSteps" rows="3" maxlength="2000" data-i18n-placeholder="support_ph_steps" placeholder="1. Abrí la app... 2. Toqué Perfil... 3. Vi el error..."></textarea>
         </div>
 
         <p class="hint" data-i18n="support_form_note">Los campos con * son obligatorios. Nunca te pediremos tu contraseña por correo.</p>

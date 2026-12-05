@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://lhujwrpjdhoytlucokja.supabase.co; manifest-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; }</script>
   <title>Mi Cuenta — Notely</title>
   <meta name="description" content="Elimina tu cuenta de Notely y todos tus datos: borrado directo inmediato o solicitud por correo.">
   <meta name="theme-color" content="#6654E8">
@@ -107,11 +110,11 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="directEmail" data-i18n="direct_email_lbl">Correo de tu cuenta *</label>
-              <input type="email" id="directEmail" autocomplete="email" required data-i18n-placeholder="del_ph_email" placeholder="tucorreo@ejemplo.com">
+              <input type="email" id="directEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required data-i18n-placeholder="del_ph_email" placeholder="tucorreo@ejemplo.com">
             </div>
             <div class="form-group">
               <label for="directPassword" data-i18n="direct_pass_lbl">Contraseña *</label>
-              <input type="password" id="directPassword" autocomplete="current-password" required data-i18n-placeholder="del_ph_pass" placeholder="Tu contraseña">
+              <input type="password" id="directPassword" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="128" required data-i18n-placeholder="del_ph_pass" placeholder="Tu contraseña">
             </div>
           </div>
           <div class="form-group">
@@ -131,16 +134,16 @@
       <form id="deleteForm" onsubmit="handleDeleteRequest(event)">
         <div class="form-group">
           <label for="username" data-i18n="lbl_user">Nombre de usuario (exactamente como aparece en la app) *</label>
-          <input type="text" id="username" autocomplete="username" required data-i18n-placeholder="del_ph_user" placeholder="Ej. EscritorNotely">
+          <input type="text" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required data-i18n-placeholder="del_ph_user" placeholder="Ej. EscritorNotely">
         </div>
         <div class="form-group">
           <label for="encryptedId" data-i18n="lbl_id">ID cifrado de tu perfil *</label>
           <span class="hint" data-i18n="hint_id">Es el código identificador único que aparece en tu perfil al iniciar sesión en Notely.</span>
-          <input type="text" id="encryptedId" required data-i18n-placeholder="del_ph_id" placeholder="ID cifrado / Encrypted ID">
+          <input type="text" id="encryptedId" autocapitalize="none" spellcheck="false" maxlength="200" required data-i18n-placeholder="del_ph_id" placeholder="ID cifrado / Encrypted ID">
         </div>
         <div class="form-group">
           <label for="reason" data-i18n="lbl_reason">Motivo de la eliminación *</label>
-          <textarea id="reason" rows="3" required data-i18n-placeholder="del_ph_reason" placeholder="Motivo / Reason..."></textarea>
+          <textarea id="reason" rows="3" maxlength="1000" required data-i18n-placeholder="del_ph_reason" placeholder="Motivo / Reason..."></textarea>
         </div>
         <button type="submit" class="btn-danger"><span data-icon="trash"></span><span data-i18n="btn_del">Solicitar eliminación definitiva</span></button>
       </form>

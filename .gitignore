@@ -11,3 +11,13 @@ desktop.ini
 # Registros y temporales
 *.log
 *.tmp
+
+# Secretos y configuración local (nunca subir)
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+secrets.*
+service-role*

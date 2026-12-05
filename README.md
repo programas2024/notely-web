@@ -52,6 +52,14 @@ La página también explica cómo eliminar la cuenta desde la app.
 
 No requiere compilación ni backend. Los formularios de correo usan enlaces de Gmail y el borrado directo usa la API pública de Supabase.
 
+## Seguridad
+
+- Todas las páginas incluyen **Content-Security-Policy** (solo recursos propios, Google Fonts y Supabase), **Referrer-Policy** y protección anti-clickjacking.
+- El repositorio no contiene secretos: solo la **clave publicable** de Supabase, pensada para el cliente. La clave `service_role` nunca se publica.
+- La eliminación de cuenta exige contraseña, verifica la identidad con Supabase Auth, mantiene el token solo en memoria y ejecuta `delete_my_account`, que borra únicamente la cuenta de quien la invoca (`auth.uid()`).
+- GitHub Pages fuerza **HTTPS**, y el repositorio tiene **secret scanning** y **push protection** activos.
+- Para reportar una vulnerabilidad, consulta [`SECURITY.md`](SECURITY.md).
+
 ## Publicación
 
 El sitio se publica con **GitHub Pages** desde la rama `main` (carpeta raíz). Cada push a `main` actualiza el sitio automáticamente.

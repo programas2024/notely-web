@@ -1109,6 +1109,10 @@ function closeDeleteConfirmModal() {
   unlockPageScroll();
   resetDeleteSlide();
   setDeleteModalStatus('', '');
+  clearDeletePassword();
+}
+
+function clearDeletePassword() {
   const password = document.getElementById('directPassword');
   if (password) password.value = '';
 }
@@ -1120,6 +1124,7 @@ function cancelDeleteConfirmation() {
     deleteAuthAbort = null;
   }
   deleteAccessToken = '';
+  deleteVerifiedEmail = '';
   closeDeleteConfirmModal();
 }
 
@@ -1173,6 +1178,7 @@ async function verifyDeleteAccount(email, password) {
     await waitForStage();
     deleteAccessToken = authData.access_token;
     deleteVerifiedEmail = (authData.user && authData.user.email ? authData.user.email : email).trim();
+    clearDeletePassword();
 
     if (verify) verify.hidden = true;
     if (title) title.textContent = t.del_modal_found_title;
@@ -1189,6 +1195,7 @@ async function verifyDeleteAccount(email, password) {
   } catch (error) {
     if (error.name === 'AbortError') return;
     await waitForStage();
+    clearDeletePassword();
     const isNetwork = error instanceof TypeError;
     const known = {
       credentials: t.direct_err_credentials,
