@@ -2566,49 +2566,6 @@ a.app-platform:hover {
   border-radius: 50%;
 }
 
-.app-verify {
-  padding: 1.2rem;
-  background: var(--bg-2);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-md);
-  word-break: break-all;
-}
-
-.app-verify p {
-  margin: 0 0 0.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.app-verify p:last-child {
-  margin: 0.5rem 0 0;
-}
-
-.app-verify code {
-  font-size: 0.76rem;
-  color: var(--ink);
-  user-select: all;
-}
-
-.app-copy-btn {
-  margin-top: 0.6rem;
-  padding: 0.45rem 0.9rem;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--violet-deep);
-  background: var(--white);
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.app-copy-btn:hover {
-  border-color: var(--violet);
-  transform: translateY(-1px);
-}
-
 @media (max-width: 640px) {
   .app-platforms {
     grid-template-columns: 1fr;

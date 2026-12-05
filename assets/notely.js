@@ -279,7 +279,7 @@ const sharedTranslations = {
     app_ios: 'iOS',
     app_ios_meta: 'iPhone y iPad',
     app_soon: 'Próximamente',
-    app_note_ready: 'Descarga directa desde GitHub. También puedes ver todas las versiones publicadas.',
+    app_note_ready: 'Descarga siempre desde esta página oficial. No instales el APK desde otras fuentes.',
     app_release_date: 'Publicada',
     app_size: 'Tamaño',
     app_requirements: 'Requisitos',
@@ -296,26 +296,18 @@ const sharedTranslations = {
     app_install_2: 'Abre el archivo. Si Android lo pide, permite instalar apps de esta fuente.',
     app_install_3: 'Pulsa <strong>Instalar</strong> y espera unos segundos.',
     app_install_4: 'Abre Notely, crea tu cuenta y empieza a escribir.',
-    app_verify_title: 'Verifica tu descarga',
-    app_verify_note: 'Compara la huella SHA-256 del archivo con la de abajo. Si no coincide, no lo instales.',
-    app_verify_file: 'APK — SHA-256',
-    app_copy: 'Copiar',
-    app_copied: '¡Copiado!',
-    app_copy_failed: 'No se pudo copiar',
-    app_verify_signer: 'Firma del desarrollador — SHA-256',
-    app_verify_help: 'La huella cambia con cada versión. Consulta el release correspondiente si descargas otra versión.',
     app_support_title: '¿Problemas para instalar?',
     app_support_text: 'Escríbenos y te ayudamos con la instalación o con tu cuenta.',
     app_support_btn: 'Contactar soporte',
     app_help_title: 'Descargar e instalar Notely',
     app_help_intro: 'Esta página tiene la versión oficial de la app para Android:',
-    app_help_li1: '<strong>Android:</strong> descarga el APK firmado y verifica su huella SHA-256.',
+    app_help_li1: '<strong>Android:</strong> descarga el APK oficial desde esta página.',
     app_help_li2: '<strong>iOS:</strong> la versión para iPhone está en desarrollo.',
     app_help_li3: '<strong>Instalación:</strong> permite instalar apps de esta fuente si Android lo pide.',
     app_help_li4: '<strong>Problemas:</strong> escríbenos y te ayudamos con la instalación.',
     app_help_go: 'Ir a la descarga',
     hub_app_t: 'App para Android',
-    hub_app_d: 'Descarga la versión oficial de Notely, revisa la versión y verifica el archivo.',
+    hub_app_d: 'Descarga la versión oficial de Notely y revisa la versión disponible.',
     about_title: '¿Qué es Notely?',
     about_badge: '100% Gratuita • Recompensas virtuales • Comunidad moderada',
     about_p1: '<strong>Notely</strong> reúne un espacio personal para guardar tus notas con estilo y una comunidad creativa para leer y publicar cuentos, fantasía, miedo, novelas y comunicados.',
@@ -536,7 +528,7 @@ const sharedTranslations = {
     app_ios: 'iOS',
     app_ios_meta: 'iPhone and iPad',
     app_soon: 'Coming soon',
-    app_note_ready: 'Direct download from GitHub. You can also browse every published version.',
+    app_note_ready: 'Always download from this official page. Do not install the APK from other sources.',
     app_release_date: 'Published',
     app_size: 'Size',
     app_requirements: 'Requirements',
@@ -553,26 +545,18 @@ const sharedTranslations = {
     app_install_2: 'Open the file. If Android asks, allow installing apps from this source.',
     app_install_3: 'Tap <strong>Install</strong> and wait a few seconds.',
     app_install_4: 'Open Notely, create your account, and start writing.',
-    app_verify_title: 'Verify your download',
-    app_verify_note: 'Compare the file SHA-256 fingerprint with the one below. If it does not match, do not install it.',
-    app_verify_file: 'APK — SHA-256',
-    app_copy: 'Copy',
-    app_copied: 'Copied!',
-    app_copy_failed: 'Could not copy',
-    app_verify_signer: 'Developer signature — SHA-256',
-    app_verify_help: 'The fingerprint changes with each version. Check the matching release if you download another version.',
     app_support_title: 'Trouble installing?',
     app_support_text: 'Write to us and we will help you with the installation or your account.',
     app_support_btn: 'Contact support',
     app_help_title: 'Download and install Notely',
     app_help_intro: 'This page has the official Android version of the app:',
-    app_help_li1: '<strong>Android:</strong> download the signed APK and verify its SHA-256 fingerprint.',
+    app_help_li1: '<strong>Android:</strong> download the official APK from this page.',
     app_help_li2: '<strong>iOS:</strong> the iPhone version is in development.',
     app_help_li3: '<strong>Installation:</strong> allow installing apps from this source if Android asks.',
     app_help_li4: '<strong>Problems:</strong> write to us and we will help you install it.',
     app_help_go: 'Go to download',
     hub_app_t: 'Android app',
-    hub_app_d: 'Download the official Notely build, check the version, and verify the file.',
+    hub_app_d: 'Download the official Notely build and check the available version.',
     about_title: 'What is Notely?',
     about_badge: '100% Free • Virtual rewards • Moderated community',
     about_p1: '<strong>Notely</strong> brings together a personal space to keep styled notes and a creative community to read and publish short stories, fantasy, horror, novels, and announcements.',
@@ -1670,29 +1654,8 @@ async function initAppPage() {
         { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }
       );
     }
-
-    const sha = document.getElementById('appSha');
-    if (sha && apk.digest) sha.textContent = apk.digest.replace(/^sha256:/i, '');
   } catch (err) {
     /* Sin conexión o límite de la API: se mantiene la información estática. */
-  }
-}
-
-function copyAppSha(btn) {
-  const code = document.getElementById('appSha');
-  if (!code) return;
-  const text = code.textContent.trim();
-  const t = sharedTranslations[currentLang] || sharedTranslations.es;
-  const finish = (ok) => {
-    if (!btn) return;
-    const original = btn.textContent;
-    btn.textContent = ok ? (t.app_copied || 'Copiado') : (t.app_copy_failed || 'Error');
-    setTimeout(() => { btn.textContent = original; }, 1800);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => finish(false));
-  } else {
-    finish(false);
   }
 }
 

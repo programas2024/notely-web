@@ -16,7 +16,7 @@ Sitio web estático de **Notely**, la app de notas privadas, historias, misiones
 | --- | --- |
 | `index.html` | Inicio, características y acceso a las secciones |
 | `como-funciona.html` | Guía visual de los módulos y capturas |
-| `app.html` | Descarga oficial para Android, versión y verificación SHA-256 |
+| `app.html` | Descarga oficial para Android y versión disponible |
 | `creador.html` | Información del desarrollador y contacto |
 | `soporte.html` | Reportes de problemas, preguntas frecuentes y contacto |
 | `privacidad.html` | Política de privacidad, moderación y derechos |
@@ -39,7 +39,7 @@ La página también explica cómo eliminar la cuenta desde la app.
 - Muestra el icono, la versión y el tamaño del APK.
 - **Android:** botón de descarga directa del APK firmado.
 - **iOS:** aparece como **Próximamente**.
-- Incluye los pasos de instalación y las huellas SHA-256 del archivo y de la firma.
+- Incluye los pasos de instalación y un aviso para descargar solo desde la página oficial.
 - La versión, el tamaño, la fecha y el enlace se actualizan solos desde el último *release* de GitHub.
 
 ### Publicar una nueva versión
@@ -54,7 +54,7 @@ gh release create v1.0.1 "ruta/al/app-release.apk" \
   -n "Notas de la versión"
 ```
 
-3. Actualiza la huella SHA-256 estática de `app.html` si cambió el archivo. La página toma el tamaño, la fecha y el enlace del release automáticamente.
+3. La página toma la versión, el tamaño, la fecha y el enlace del release automáticamente.
 
 ## Estructura
 
